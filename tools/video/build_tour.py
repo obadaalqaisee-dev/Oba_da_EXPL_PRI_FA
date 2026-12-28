@@ -38,7 +38,7 @@ lst.write_text("\n".join(lines))
 sf.write(wavf, track, rate)
 meta = write_subtitles(out, cues, offset)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-safe", "0", "-f", "concat", "-i", lst, "-i", wavf, "-i", meta, "-map_metadata", "2", "-map", "0:v", "-map", "1:a",
-                "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "25", "-g", "250", "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100",
+                "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "25", "-g", "250", "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100",
                 "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", "-t", str(offset), out], check=True)
 lst.unlink(); wavf.unlink(); Path(meta).unlink()
 print(f"{out}: {offset / 60:.1f} min, {Path(out).stat().st_size / 1e6:.1f} MB")

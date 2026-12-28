@@ -1,5 +1,6 @@
 """Subtitles (SRT, VTT), chapter metadata and the website's video index entry."""
 import json
+import re
 from pathlib import Path
 
 from narrate import key  # noqa: F401  (re-exported)
@@ -13,6 +14,7 @@ def stamp(t, sep=","):
 def write_subtitles(out, cues, total):
     """cues: (start, end, text, chapter title). Returns the ffmetadata file with chapters."""
     out = Path(out)
+    cues = [(a, b, re.sub(r"\s+([.،])", r"\1", x), c) for a, b, x, c in cues]
     base = out.parent / "subtitles" / out.stem
     base.parent.mkdir(exist_ok=True)
     Path(f"{base}.ar.srt").write_text("\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{x}\n" for i, (a, b, x, _) in enumerate(cues, 1)), encoding="utf-8")

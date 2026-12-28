@@ -1,0 +1,1192 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:10.240 line:76%
+Welcome to this lecture. Today we will understand the Machine Failure Prediction and Risk Assessment project from start to finish.
+
+00:00:10.740 --> 00:00:17.370 line:76%
+Every number you hear comes from the project's own files or was recomputed from them.
+
+00:00:17.860 --> 00:00:25.030 line:76%
+The goal is that you leave able to explain and defend the project, not just recite library names.
+
+00:00:26.110 --> 00:00:31.620 line:76%
+We start with the problem, then the data, the processing, the model and how we evaluated it.
+
+00:00:32.140 --> 00:00:38.280 line:76%
+After that we explain the model's decisions and discuss anomalies, failure modes and risk.
+
+00:00:38.780 --> 00:00:46.760 line:76%
+Then we move to software engineering, files, tools and testing, and end with limitations and a summary.
+
+00:00:47.870 --> 00:00:56.180 line:76%
+Imagine a lathe in a factory suddenly breaks down. The line stops, the order is late, and the part being made may be ruined.
+
+00:00:56.660 --> 00:01:05.610 line:76%
+The first approach is to wait for the failure and then repair it. This is reactive maintenance, and its price is sudden downtime.
+
+00:01:06.100 --> 00:01:13.360 line:76%
+The second approach is to replace parts on a fixed schedule. Here we may throw away parts that are still good.
+
+00:01:13.860 --> 00:01:21.440 line:76%
+Predictive maintenance asks: what are the machine's readings saying now? We act only when there is a reason.
+
+00:01:22.550 --> 00:01:29.930 line:76%
+The system takes six readings. The first is the product type: low, medium or high quality.
+
+00:01:30.420 --> 00:01:34.260 line:76%
+Then the surrounding air temperature and the temperature of the process itself.
+
+00:01:34.740 --> 00:01:36.750 line:76%
+Then the rotational speed and the torque.
+
+00:01:37.260 --> 00:01:41.150 line:76%
+And finally, how many minutes the current cutting tool has been used.
+
+00:01:41.660 --> 00:01:45.950 line:76%
+From these readings the system first answers: do they indicate a failure?
+
+00:01:46.460 --> 00:01:49.500 line:76%
+Second: what is the risk level, and what is recommended?
+
+00:01:49.980 --> 00:01:54.500 line:76%
+Third: why? Which reading pushed the result up?
+
+00:01:54.980 --> 00:01:59.910 line:76%
+And fourth, independently: is this reading unusual in the first place?
+
+00:02:01.030 --> 00:02:04.620 line:76%
+The project is not just a training file. It starts with data.
+
+00:02:05.140 --> 00:02:06.600 line:76%
+From the data we learn a model.
+
+00:02:07.100 --> 00:02:10.180 line:76%
+We put the model behind a service that receives requests.
+
+00:02:10.660 --> 00:02:12.860 line:76%
+On top of it is a dashboard the technician uses.
+
+00:02:13.340 --> 00:02:16.070 line:76%
+And a database stores every important case.
+
+00:02:16.580 --> 00:02:23.780 line:76%
+This is the difference between a notebook experiment and a system that runs continuously, remembers and explains.
+
+00:02:24.870 --> 00:02:36.950 line:76%
+Before we start, three facts must be stated clearly. First, the data is synthetic: researchers generated it with rules that imitate a real machine.
+
+00:02:37.460 --> 00:02:44.850 line:76%
+Second, this is an academic prototype that supports a decision; it does not make it in place of a person.
+
+00:02:45.340 --> 00:02:53.570 line:76%
+Third, we have not proven its performance on machines in a factory. Saying this to the committee is a strength, not a weakness.
+
+00:02:55.110 --> 00:03:06.710 line:76%
+We use a well-known dataset called AI4I 2020 from the UC Irvine repository. It has ten thousand records.
+
+00:03:07.220 --> 00:03:09.280 line:76%
+Each record has 14 columns.
+
+00:03:09.780 --> 00:03:14.670 line:76%
+Among all the records there are only 339 failures.
+
+00:03:15.180 --> 00:03:22.920 line:76%
+That is 3.39%. Remember this number; it shapes all our later decisions.
+
+00:03:24.030 --> 00:03:33.440 line:76%
+We group the columns by role. The record number and product code are only identifiers, unrelated to failure, so we exclude them.
+
+00:03:33.940 --> 00:03:37.490 line:76%
+Then come the six features the model will learn from.
+
+00:03:37.980 --> 00:03:41.490 line:76%
+Then the target: one column that says whether a failure happened.
+
+00:03:41.980 --> 00:03:54.480 line:76%
+Finally, five columns say what type of failure it was. Nobody knows these until after the failure, so giving them to the model is cheating. This problem is called data leakage.
+
+00:03:55.590 --> 00:04:07.510 line:76%
+Let us look at the real values. Both temperatures are in kelvin and differ by about ten degrees on average. If the difference is small, heat is not dissipating well.
+
+00:04:08.020 --> 00:04:16.170 line:76%
+Speed and torque are inversely related: the higher the load, the slower the rotation. Their product gives power.
+
+00:04:16.660 --> 00:04:23.460 line:76%
+Tool wear measures how long the tool has been used, up to 253 minutes.
+
+00:04:24.550 --> 00:04:34.000 line:76%
+This is the torque distribution. Blue is healthy records and orange is failures. Each colour is shown as a share of its own class.
+
+00:04:34.500 --> 00:04:43.330 line:76%
+Notice that healthy records cluster around 40 newton metres, while failures appear on both the right and the left.
+
+00:04:43.820 --> 00:04:52.500 line:76%
+A simple linear model that says more torque means more risk will be wrong here. This is the first reason trees suit our problem.
+
+00:04:53.590 --> 00:05:06.180 line:76%
+Imagine a lazy model that always says: no failure. On validation data its accuracy would be 96.6%. An excellent number on the surface.
+
+00:05:06.660 --> 00:05:16.050 line:76%
+But it did not detect a single failure. So we do not trust accuracy alone and look for metrics that focus on the rare class.
+
+00:05:16.540 --> 00:05:23.440 line:76%
+Each orange square represents about ten failures among thousands of healthy records.
+
+00:05:24.550 --> 00:05:29.670 line:76%
+To sum up the chapter simply: we have ten thousand records, and failures are rare among them.
+
+00:05:30.180 --> 00:05:34.420 line:76%
+We feed in only six readings and block the columns that reveal the answer.
+
+00:05:34.940 --> 00:05:39.630 line:76%
+And because failures are rare, we do not judge the model by overall accuracy.
+
+00:05:41.190 --> 00:05:43.460 line:76%
+Before any model, we audit the data.
+
+00:05:43.980 --> 00:05:46.120 line:76%
+Then we split it into three parts.
+
+00:05:46.620 --> 00:05:49.680 line:76%
+Then we add derived features with physical meaning.
+
+00:05:50.180 --> 00:05:53.690 line:76%
+Then we standardise the numbers and encode the type.
+
+00:05:54.180 --> 00:05:55.860 line:76%
+Only after that do we start training.
+
+00:05:56.950 --> 00:06:00.260 line:76%
+The audit found no missing values.
+
+00:06:00.740 --> 00:06:04.960 line:76%
+And no duplicate rows, so nothing had to be removed or imputed.
+
+00:06:05.460 --> 00:06:17.360 line:76%
+But it revealed an important detail: 18 records have a failure mode recorded while the overall failure column is zero. They are of the random failure type.
+
+00:06:17.860 --> 00:06:23.630 line:76%
+These results are saved in a report, so we do not rely on memory or assumption.
+
+00:06:24.750 --> 00:06:32.540 line:76%
+Training has 6,500 records. The model learns from them, and cross-validation runs on them.
+
+00:06:33.020 --> 00:06:40.830 line:76%
+Validation has 1,500 records. We use them to compare the finalists and choose the threshold.
+
+00:06:41.340 --> 00:06:47.820 line:76%
+The test set has 2,000 records. We touch it only at the end, like a sealed exam paper.
+
+00:06:48.300 --> 00:06:58.550 line:76%
+The split is stratified, so the failure rate stays almost the same in all three parts. The seed is fixed so anyone can reproduce the result.
+
+00:06:59.630 --> 00:07:08.620 line:76%
+How do we prevent leakage? First, by explicit exclusion. If the code finds a forbidden column among the inputs, it stops immediately.
+
+00:07:09.100 --> 00:07:16.900 line:76%
+Second, by keeping the preprocessing in one pipeline with the model, so averages are learned from training data only.
+
+00:07:17.420 --> 00:07:28.800 line:76%
+Third, by separating files. Threshold selection has its own validation file, and the code refuses the file containing the test set. The protection is in the code, not in good intentions.
+
+00:07:29.910 --> 00:07:37.350 line:76%
+We add three features computed from the readings themselves. The first is the temperature difference between process and air.
+
+00:07:37.860 --> 00:07:43.280 line:76%
+The second is mechanical power: torque multiplied by angular speed.
+
+00:07:43.780 --> 00:07:49.360 line:76%
+The third is tool wear multiplied by torque, which expresses strain.
+
+00:07:49.860 --> 00:08:09.140 line:76%
+Example: torque 60.7 at speed 1282 gives about 8,149 watts. With 216 minutes of wear, the strain exceeds 13,000. That is above the limit for type L.
+
+00:08:10.230 --> 00:08:25.650 line:76%
+We did not rely on intuition. We trained the same forest twice, with raw features and with the three added. Mean Average Precision rose from 0.807 to 0.910.
+
+00:08:26.140 --> 00:08:29.800 line:76%
+It improved in all fifteen folds, so it is not a coincidence.
+
+00:08:30.300 --> 00:08:39.550 line:76%
+On validation data, detected failures rose from 33 to 41 out of 51.
+
+00:08:40.670 --> 00:08:48.240 line:76%
+Here speed is horizontal and torque is vertical. The orange points are power failures from the training data.
+
+00:08:48.740 --> 00:08:53.080 line:76%
+The two dashed boundaries are curved, because power is a product.
+
+00:08:53.580 --> 00:09:01.930 line:76%
+But a tree asks about one feature at a time, so it imitates the curve with many small steps and needs more data.
+
+00:09:02.420 --> 00:09:12.340 line:76%
+When we give it power directly, two questions are enough: is it below 3500? Is it above 9000?
+
+00:09:13.430 --> 00:09:24.360 line:76%
+A hard question you may face: are the three features cheating? The answer is no. They are computed from readings available at prediction time and never use the target.
+
+00:09:24.860 --> 00:09:31.490 line:76%
+But we must admit that the people who generated the data used similar quantities in their rules.
+
+00:09:31.980 --> 00:09:38.590 line:76%
+So the improvement is real on this data, but on real machines we do not know its size.
+
+00:09:39.670 --> 00:09:47.680 line:76%
+After feature engineering we standardise the numeric columns and turn the type into three columns of zeros and ones.
+
+00:09:48.180 --> 00:09:59.190 line:76%
+A subtle point: trees do not benefit from standardisation, because they compare each feature with a limit. So do not say it improved the result.
+
+00:09:59.700 --> 00:10:06.490 line:76%
+The step exists because comparison models such as logistic regression and neural networks need it.
+
+00:10:06.980 --> 00:10:14.070 line:76%
+In the end 11 columns reach the forest, while the user enters only six readings.
+
+00:10:15.150 --> 00:10:23.770 line:76%
+SMOTE is a well-known technique for imbalance. It takes a real failure and one of its neighbours and creates a new point between them.
+
+00:10:24.260 --> 00:10:29.030 line:76%
+The project used it in its previous model and in several experiments.
+
+00:10:29.540 --> 00:10:38.420 line:76%
+But note: the final model does not use it. When we let the search algorithm choose, it chose no resampling.
+
+00:10:38.900 --> 00:10:51.450 line:76%
+One flaw the project discovered is that it generated machines with a fractional type, half L and half M, in 12.5% of the generated rows.
+
+00:10:51.940 --> 00:10:58.170 line:76%
+So how did we deal with rare failures? Through the decision threshold, which we will see shortly.
+
+00:10:59.270 --> 00:11:07.490 line:76%
+Simply put: training is the book we study, validation is practice questions, and the test is the real exam.
+
+00:11:07.980 --> 00:11:12.250 line:76%
+We helped the model with three ready-made features, and it clearly improved.
+
+00:11:12.740 --> 00:11:16.580 line:76%
+And we did not create fake failures for the final model.
+
+00:11:18.150 --> 00:11:27.990 line:76%
+The project began by comparing 13 configurations on validation data with raw features. The chart ranks them by Average Precision.
+
+00:11:28.500 --> 00:11:38.530 line:76%
+At the bottom is the lazy model at 0.034, which is simply the failure rate. That is our zero line.
+
+00:11:39.020 --> 00:11:47.650 line:76%
+At the top are boosting models and the random forest, around 0.8. This is the starting point, not the end.
+
+00:11:48.750 --> 00:11:53.380 line:76%
+A decision tree is a series of questions. Is the torque below a certain limit?
+
+00:11:53.900 --> 00:12:01.530 line:76%
+Depending on the answer we move to another question. It resembles how a technician thinks, and it is easy to read.
+
+00:12:02.020 --> 00:12:11.390 line:76%
+Its problem is that it memorises training examples instead of learning the rule. In our table it reached only 0.41.
+
+00:12:12.470 --> 00:12:22.130 line:76%
+The solution is to grow many trees. Each learns from a random sample of rows and sees part of the features at every split.
+
+00:12:22.620 --> 00:12:33.700 line:76%
+Then we average their probabilities. Here are the real opinions of the 400 trees for one reading, with an average of 0.98.
+
+00:12:34.220 --> 00:12:39.940 line:76%
+Because the trees differ, their mistakes differ, and averaging cancels many of them.
+
+00:12:40.420 --> 00:12:44.960 line:76%
+This approach is called bagging. It reduces the model's variability.
+
+00:12:46.070 --> 00:12:55.580 line:76%
+The strongest competitor is the boosting family. Here trees work in sequence rather than in parallel, each correcting the previous ones.
+
+00:12:56.060 --> 00:13:04.350 line:76%
+We also tried neural networks. But they need more examples, and we have only 220 failures for training.
+
+00:13:04.860 --> 00:13:13.130 line:76%
+Logistic regression is linear and cannot represent failure at both ends of torque, so it detected less than a fifth of the failures.
+
+00:13:14.230 --> 00:13:22.430 line:76%
+Then came the study that chose the model. Each candidate got 15 measurements: five folds with three different seeds.
+
+00:13:22.940 --> 00:13:31.520 line:76%
+Hyperparameters were tuned with Optuna. The selected forest had 40 trials, and trial 33 was the best.
+
+00:13:32.020 --> 00:13:36.830 line:76%
+The selection metric was fixed in advance: Average Precision.
+
+00:13:37.340 --> 00:13:41.100 line:76%
+And the test data stayed closed throughout this stage.
+
+00:13:42.190 --> 00:13:56.630 line:76%
+These are the key numbers. The forest reached 0.910 in cross-validation and 0.889 on validation, the highest in both.
+
+00:13:57.140 --> 00:14:11.310 line:76%
+Notice that CatBoost is slightly higher in ROC-AUC. Why not choose it? Because that metric is lenient when failures are rare, and our pre-set metric is Average Precision.
+
+00:14:11.820 --> 00:14:25.710 line:76%
+The last row is the previous production model. The change raised validation Average Precision from 0.787 to 0.889.
+
+00:14:26.830 --> 00:14:28.230 line:76%
+We have 400 trees.
+
+00:14:28.740 --> 00:14:36.950 line:76%
+The maximum depth is ten, and every leaf has at least five examples. These two limits prevent memorising.
+
+00:14:37.460 --> 00:14:44.370 line:76%
+Each split sees 80% of the features, and the split criterion is entropy.
+
+00:14:44.860 --> 00:14:53.720 line:76%
+There are no class weights. All these values live in one file, model config, which the other modules import.
+
+00:14:54.830 --> 00:15:03.660 line:76%
+If the committee asks why this model, the first answer is that it is the best on the metric we fixed in advance.
+
+00:15:04.180 --> 00:15:10.450 line:76%
+Second, it has the smallest gap between training and validation, so it memorises the least.
+
+00:15:10.940 --> 00:15:17.960 line:76%
+Third, it is simple to run. It needs no extra libraries and is smaller than a megabyte.
+
+00:15:19.070 --> 00:15:26.320 line:76%
+Simply put: instead of asking one expert, we asked 400 and took their average opinion.
+
+00:15:26.820 --> 00:15:30.140 line:76%
+And we compared this approach with others under the same conditions.
+
+00:15:30.620 --> 00:15:33.320 line:76%
+It was the best at ranking rare failures.
+
+00:15:34.870 --> 00:15:41.000 line:76%
+All metrics come from four numbers. These are the actual numbers from the final test.
+
+00:15:41.500 --> 00:15:44.180 line:76%
+Real failures we detected: 56.
+
+00:15:44.660 --> 00:15:48.430 line:76%
+Failures we missed: 12. These are the most expensive mistakes.
+
+00:15:48.940 --> 00:15:51.220 line:76%
+False alarms: only 2.
+
+00:15:51.740 --> 00:15:56.420 line:76%
+And healthy records we called healthy: 1,930.
+
+00:15:57.510 --> 00:16:09.430 line:76%
+Precision asks: when we raise an alarm, can we be trusted? Of 58 alarms, 56 were correct: 96.55%.
+
+00:16:09.940 --> 00:16:20.840 line:76%
+Recall asks: how many failures did not escape us? Of 68 failures we detected 56: 82.35%.
+
+00:16:21.340 --> 00:16:23.020 line:76%
+F1 combines the two equally.
+
+00:16:23.540 --> 00:16:26.220 line:76%
+F2 gives recall more importance.
+
+00:16:26.740 --> 00:16:39.240 line:76%
+Accuracy is 99.3%. A nice number, but it says little, because the lazy model reaches 96.6%.
+
+00:16:40.350 --> 00:16:51.670 line:76%
+Two metrics do not depend on a threshold. The first is ROC-AUC: if we pick a random failure and a random healthy record, how often does the failure score higher?
+
+00:16:52.180 --> 00:17:00.810 line:76%
+The second is Average Precision, which focuses on alarm quality for the rare class. Its baseline is the failure rate, not one half.
+
+00:17:01.300 --> 00:17:15.500 line:76%
+Look at logistic regression: 0.90 on the first metric looks excellent, but 0.44 on the second reveals its weakness. That is why we chose with the second.
+
+00:17:16.590 --> 00:17:24.460 line:76%
+The model gives a score, and the threshold decides when we say failure. This chart uses real validation data.
+
+00:17:24.940 --> 00:17:34.060 line:76%
+As we raise the threshold, false alarms fall, so precision in blue rises. But recall in orange drops.
+
+00:17:34.540 --> 00:17:42.950 line:76%
+The yellow line is F2. Its highest point is at 0.45, the adopted threshold.
+
+00:17:43.460 --> 00:17:52.370 line:76%
+Notice the lines are nearly flat in the middle. The reason is that failure scores are either very high or close to zero.
+
+00:17:53.470 --> 00:17:55.780 line:76%
+A missed failure can stop production.
+
+00:17:56.260 --> 00:18:02.200 line:76%
+A false alarm costs only an extra inspection. The two mistakes are not equal.
+
+00:18:02.700 --> 00:18:08.280 line:76%
+F2 expresses this mathematically and gives more weight to detecting failures.
+
+00:18:08.780 --> 00:18:14.500 line:76%
+The code tried 99 thresholds on validation data and chose the highest F2.
+
+00:18:14.980 --> 00:18:20.080 line:76%
+If two thresholds tie, we take the lower one, because it never detects fewer failures.
+
+00:18:21.190 --> 00:18:28.600 line:76%
+Do not mix the two sets of numbers. We used validation data for selection, so its numbers are slightly optimistic.
+
+00:18:29.100 --> 00:18:45.300 line:76%
+For example, validation precision is 100%, because the threshold is the first point where false alarms disappeared there. On the test set two alarms appeared. Still, F2 is close, which is a good sign.
+
+00:18:45.820 --> 00:19:00.610 line:76%
+Because there are only 68 failures, the confidence margin is wide. Tell the committee that recall lies between 71.6% and 89.6% with 95% confidence.
+
+00:19:01.710 --> 00:19:06.820 line:76%
+A nice engineering detail: the threshold is valid only for the model it was chosen for.
+
+00:19:07.340 --> 00:19:11.270 line:76%
+So we store a digital fingerprint of the model file with it.
+
+00:19:11.780 --> 00:19:16.050 line:76%
+Before every prediction the system compares the fingerprint with the current file.
+
+00:19:16.540 --> 00:19:25.060 line:76%
+If someone retrains and forgets to choose a new threshold, the system refuses to predict, with code 503.
+
+00:19:25.580 --> 00:19:30.620 line:76%
+Because a clear stop is better than a wrong result nobody notices.
+
+00:19:31.710 --> 00:19:43.050 line:76%
+A trick question. You will find two numbers in the reports. The first is 0.45, from validation data, and it is the one the system uses.
+
+00:19:43.540 --> 00:19:58.190 line:76%
+The second is 0.345, from a different research protocol on training data. It is stored as a reference and no decision uses it. Two protocols, not a contradiction.
+
+00:19:59.310 --> 00:20:03.600 line:76%
+Simply put: of 68 failures we detected 56.
+
+00:20:04.100 --> 00:20:08.670 line:76%
+And of 58 alarms, 56 were correct.
+
+00:20:09.180 --> 00:20:23.300 line:76%
+The threshold is like a smoke alarm's sensitivity. Too high, and it rings for tea steam; too low, and it stays silent in a fire. We chose 0.45 as the best balance.
+
+00:20:24.870 --> 00:20:31.540 line:76%
+Imagine the technician facing a screen that says: high risk. The first question will be: what should I check?
+
+00:20:32.020 --> 00:20:36.260 line:76%
+Explanation builds trust, because people believe what they understand.
+
+00:20:36.740 --> 00:20:39.190 line:76%
+It directs inspection to the most important reading.
+
+00:20:39.700 --> 00:20:45.480 line:76%
+And it shows us developers whether the model relies on an illogical reason.
+
+00:20:46.590 --> 00:20:54.380 line:76%
+Shapley values are an idea from game theory. The six readings are a team, and the risk score is the team's result.
+
+00:20:54.900 --> 00:21:03.250 line:76%
+How do we share the credit fairly? We try every possible combination. With six readings there are only 64.
+
+00:21:03.740 --> 00:21:08.230 line:76%
+In each combination we measure how much the score changed when the reading joined.
+
+00:21:08.740 --> 00:21:12.220 line:76%
+Then we take a weighted average of all these differences.
+
+00:21:12.700 --> 00:21:19.840 line:76%
+The great property is that the base value plus all the contributions equals the model's score exactly.
+
+00:21:20.950 --> 00:21:31.430 line:76%
+Let us take a real reading from the project: a type L machine, torque 60.7, and a tool used for 216 minutes.
+
+00:21:31.940 --> 00:21:38.130 line:76%
+These are the exact SHAP values. Orange pushes toward failure and blue pushes away from it.
+
+00:21:38.620 --> 00:21:44.220 line:76%
+Torque added 0.57 to the score, the strongest effect.
+
+00:21:44.740 --> 00:21:55.840 line:76%
+Tool wear added 0.38. Together they describe overstrain, which is indeed the recorded failure type for this record.
+
+00:21:56.340 --> 00:22:05.680 line:76%
+We started from a base of 0.035 and reached 0.98. The sum matches.
+
+00:22:06.790 --> 00:22:13.220 line:76%
+This is the project's original plot. It gathers the explanations of 300 records in one picture.
+
+00:22:13.740 --> 00:22:14.810 line:76%
+Each point is a record.
+
+00:22:15.300 --> 00:22:23.770 line:76%
+Red means a high value and blue a low one. The further right a point is, the more it pushes toward failure.
+
+00:22:24.260 --> 00:22:32.280 line:76%
+Torque matters most on average. Notice the red points far to the right: those are the heavy loads.
+
+00:22:32.780 --> 00:22:34.570 line:76%
+Product type has the least effect.
+
+00:22:35.670 --> 00:22:42.400 line:76%
+Here torque is horizontal and its effect is vertical. In the middle the effect is near zero or negative.
+
+00:22:42.900 --> 00:22:54.160 line:76%
+At both ends it rises. Very low torque is risky, and very high torque is risky. The model learned what we saw in the distribution at the start.
+
+00:22:55.270 --> 00:23:05.670 line:76%
+A second trick question. Many expect TreeExplainer because the model is made of trees. But the system uses ExactExplainer on the whole pipeline.
+
+00:23:06.180 --> 00:23:10.110 line:76%
+TreeExplainer appears only in the research experiments.
+
+00:23:10.620 --> 00:23:20.830 line:76%
+The benefit is that explanations use the readings the technician knows. The effect of power, for instance, is shared between torque and speed.
+
+00:23:21.950 --> 00:23:30.120 line:76%
+Do not overclaim. SHAP describes how the model thinks; it does not prove that torque physically caused the failure.
+
+00:23:30.620 --> 00:23:36.940 line:76%
+The values are relative to one hundred fixed reference records. If we changed the reference, they would change.
+
+00:23:37.460 --> 00:23:42.560 line:76%
+And the effect is on the model's score, which is not formally calibrated as a probability.
+
+00:23:43.670 --> 00:23:50.060 line:76%
+Simply put: SHAP is like a restaurant bill. It gives you not only the total, but every item and its price.
+
+00:23:50.540 --> 00:23:54.920 line:76%
+One item raises the risk, another lowers it, and the total equals the score.
+
+00:23:55.420 --> 00:23:58.560 line:76%
+In most cases the largest item is torque.
+
+00:24:00.110 --> 00:24:08.450 line:76%
+The system has two models. The first learned from labelled failures and asks: have I seen a reading like this during a failure?
+
+00:24:08.940 --> 00:24:17.960 line:76%
+The second saw no failures in training. It learned what healthy readings look like and asks: is this reading strange?
+
+00:24:18.460 --> 00:24:26.890 line:76%
+The answers can differ. A reading may be strange while the machine is fine, and a failure may come with readings that look normal.
+
+00:24:27.990 --> 00:24:39.790 line:76%
+The blue points are healthy readings. The white point is a new reading: high speed with medium torque. Each value alone is normal, but the combination is strange.
+
+00:24:40.300 --> 00:24:48.620 line:76%
+LOF looks for the point's nearest neighbours. In the project there are 35.
+
+00:24:49.100 --> 00:24:55.410 line:76%
+Then it compares: is the area around the point less crowded than the areas around its neighbours?
+
+00:24:55.900 --> 00:25:10.370 line:76%
+A score of 1.0 means the same density as the neighbours. At 1.2478 or more, the system calls the pattern unusual. This is not a probability.
+
+00:25:11.470 --> 00:25:14.250 line:76%
+The detector uses the five numeric readings.
+
+00:25:14.740 --> 00:25:19.440 line:76%
+It adds the temperature difference and power, making seven features.
+
+00:25:19.940 --> 00:25:21.590 line:76%
+It does not use the product type.
+
+00:25:22.100 --> 00:25:27.770 line:76%
+It is trained on healthy records only. This approach is called novelty detection.
+
+00:25:28.260 --> 00:25:42.820 line:76%
+The threshold was set to flag 2% of healthy records. On validation data the actual rate was 2.1%, so the threshold transferred well to new data.
+
+00:25:43.910 --> 00:25:54.320 line:76%
+The project used to run Isolation Forest. Then we made a comparison under identical conditions, with the decision rule written before the run.
+
+00:25:54.820 --> 00:26:07.590 line:76%
+LOF met every condition. It detected 98.8% of the synthetic anomalies, against only 16.2%.
+
+00:26:08.100 --> 00:26:19.840 line:76%
+The reason is that Isolation Forest's score stops rising outside the training range. It even considered a torque of 200 newton metres normal.
+
+00:26:20.340 --> 00:26:26.440 line:76%
+One-Class SVM was close, but it did not respect the alarm budget.
+
+00:26:27.550 --> 00:26:33.770 line:76%
+What do we do with the two answers? If both agree that all is normal, we only store the reading.
+
+00:26:34.260 --> 00:26:38.050 line:76%
+If either objects, we create a record and write the reason.
+
+00:26:38.540 --> 00:26:42.120 line:76%
+If the model predicts a failure, the severity is always critical.
+
+00:26:42.620 --> 00:26:58.330 line:76%
+In the old version the detector was a gate, so the failure model ran only on what the detector flagged. Six failures were lost. After separating them, detection rose from 35 to 41 out of 51.
+
+00:26:59.430 --> 00:27:03.300 line:76%
+Simply put: the anomaly detector is like a guard who knows everyone in the neighbourhood.
+
+00:27:03.780 --> 00:27:07.000 line:76%
+He notices a stranger, but a stranger is not necessarily a thief.
+
+00:27:07.500 --> 00:27:12.820 line:76%
+He works beside the failure model, and if either objects we record the case.
+
+00:27:14.350 --> 00:27:22.430 line:76%
+The word failure hides five causes. The first is heat dissipation: a small temperature difference together with slow rotation.
+
+00:27:22.940 --> 00:27:26.950 line:76%
+The second is power failure: power outside the allowed range.
+
+00:27:27.460 --> 00:27:34.500 line:76%
+The third is overstrain: a worn tool under high torque, with a limit that depends on the product type.
+
+00:27:35.020 --> 00:27:39.870 line:76%
+The fourth is tool wear, which happens at a random moment after 200 minutes.
+
+00:27:40.380 --> 00:27:44.230 line:76%
+The fifth is completely random and unrelated to the readings.
+
+00:27:45.310 --> 00:27:50.880 line:76%
+This is the most important table in the analysis. We calculate recall for each mode on the test data.
+
+00:27:51.380 --> 00:27:53.730 line:76%
+Power and overstrain failures were all detected.
+
+00:27:54.220 --> 00:27:57.830 line:76%
+Heat dissipation: 28 of 29.
+
+00:27:58.340 --> 00:28:05.280 line:76%
+But tool wear: only 1 of 10. The good overall number hides this blind spot.
+
+00:28:05.780 --> 00:28:13.710 line:76%
+Random failures are mostly not labelled as failures in the data, so we do not expect the model to find them.
+
+00:28:14.790 --> 00:28:20.200 line:76%
+From the training data: below 200 minutes there is no failure of this type at all.
+
+00:28:20.700 --> 00:28:29.410 line:76%
+Above that the rate rises but stays at 16% in the highest band. Most old tools are therefore fine.
+
+00:28:29.900 --> 00:28:38.620 line:76%
+If I gave you two tools, both used for 220 minutes, nothing in the six readings says which one will fail.
+
+00:28:39.140 --> 00:28:43.910 line:76%
+The information is not in the data. Any algorithm will fail here.
+
+00:28:44.990 --> 00:28:52.070 line:76%
+Someone may suggest lowering the threshold. We tried. The bars are the false alarms at each threshold.
+
+00:28:52.580 --> 00:29:06.300 line:76%
+At 0.45 we have 7 false alarms. To detect 46% of tool failures we would reach 263.
+
+00:29:06.820 --> 00:29:12.230 line:76%
+No technician would trust a system that raises alarms like that. So the threshold stayed as it was.
+
+00:29:13.310 --> 00:29:24.790 line:76%
+What the model cannot learn, we handle with a simple engineering rule. From 200 minutes we raise low risk to medium and recommend inspecting the tool.
+
+00:29:25.300 --> 00:29:31.980 line:76%
+The result: failures hidden in the low risk level dropped from 9 to 1.
+
+00:29:32.500 --> 00:29:37.070 line:76%
+And the rule is transparent. It does not touch the model's score or its decision.
+
+00:29:38.190 --> 00:29:46.050 line:76%
+The advantage of synthetic data is that we know the right answer. So we compared the model's limits with the true ones.
+
+00:29:46.540 --> 00:30:03.510 line:76%
+The lower power limit is 3,500 and it learned 3,495. The temperature difference is 8.6 and it learned 8.64. Very accurate, from examples alone.
+
+00:30:04.020 --> 00:30:17.470 line:76%
+The exception is type H in overstrain. Training has no such failure, so it learned a limit lower than the true one. That is why the system shows a coverage warning in this region.
+
+00:30:18.590 --> 00:30:27.190 line:76%
+Do not confuse the two. The current system says failure or no failure. Mode analysis is a tool for us to understand performance.
+
+00:30:27.700 --> 00:30:37.960 line:76%
+Telling the technician that this is a heat dissipation failure is not implemented. The experiment is promising, but it is a future proposal. Do not present it as an existing feature.
+
+00:30:39.070 --> 00:30:42.830 line:76%
+Simply put: we detect the failures that follow a clear rule.
+
+00:30:43.340 --> 00:30:49.940 line:76%
+Tool wear is like an old light bulb. You know it will burn out, but not on which day.
+
+00:30:50.460 --> 00:30:55.630 line:76%
+So we do not wait for the model; we inspect every tool past 200 minutes.
+
+00:30:57.190 --> 00:31:06.720 line:76%
+Risk assessment translates the score into working language. Below 0.10 is low risk, and we keep monitoring.
+
+00:31:07.220 --> 00:31:15.140 line:76%
+Between 0.10 and the threshold is medium risk. We do not predict a failure, but it is an early warning worth checking.
+
+00:31:15.620 --> 00:31:22.680 line:76%
+From 0.45 upward is high risk, and the machine gets inspection priority.
+
+00:31:23.790 --> 00:31:29.630 line:76%
+The key design idea: high risk means a predicted failure, and vice versa.
+
+00:31:30.140 --> 00:31:35.420 line:76%
+Because the boundary between them is the decision threshold itself, not a separate number.
+
+00:31:35.940 --> 00:31:45.420 line:76%
+With a fixed limit such as 0.30, the system could say high risk and no failure predicted. That would confuse any user.
+
+00:31:45.940 --> 00:31:50.640 line:76%
+If we choose a new threshold, the boundary moves with it without changing the code.
+
+00:31:51.750 --> 00:32:04.360 line:76%
+We check on validation data. Low has one failure in 1,345 records. Medium has 7.9%. High is all failures.
+
+00:32:04.860 --> 00:32:08.460 line:76%
+The order makes sense, which is the first requirement of any risk scale.
+
+00:32:08.940 --> 00:32:17.130 line:76%
+Notice that the nine failures in medium are tool wear failures, caught by the 200-minute check.
+
+00:32:17.620 --> 00:32:23.800 line:76%
+Still, these are experimental limits for an academic project, not an approved safety standard.
+
+00:32:24.910 --> 00:32:30.110 line:76%
+We tried a popular idea: dividing the scores into three equal thirds.
+
+00:32:30.620 --> 00:32:35.380 line:76%
+But that puts a third of the machines in high risk whatever their condition.
+
+00:32:35.900 --> 00:32:49.230 line:76%
+Alarm precision on the test set drops from 0.97 to about 0.10. If everything is dangerous, nothing is. So our limits stayed.
+
+00:32:50.310 --> 00:33:00.680 line:76%
+Does 0.7 mean a 70% probability? We do not say that. We call it an uncalibrated score, because we apply no formal calibration step.
+
+00:33:01.180 --> 00:33:09.880 line:76%
+The project studied this and found the score close to calibrated on this data, and calibration changed no decision.
+
+00:33:10.380 --> 00:33:16.650 line:76%
+But we stay cautious: the data is synthetic, and real machines may behave differently.
+
+00:33:17.750 --> 00:33:23.130 line:76%
+Simply put: risk levels are like a traffic light. Green means carry on.
+
+00:33:23.620 --> 00:33:25.550 line:76%
+Yellow means pay attention and check.
+
+00:33:26.060 --> 00:33:31.230 line:76%
+Red means the model predicts a failure, so start with this machine.
+
+00:33:32.790 --> 00:33:41.220 line:76%
+Let us look at the running system. On the left are those who send requests: the sensor simulator and the Streamlit dashboard.
+
+00:33:41.700 --> 00:33:44.640 line:76%
+Every request passes through one point: FastAPI.
+
+00:33:45.140 --> 00:33:50.480 line:76%
+The service runs both models, then risk assessment, then the detection policy.
+
+00:33:50.980 --> 00:33:57.450 line:76%
+The result is stored in SQLite, and the latest readings stay in memory for fast charts.
+
+00:33:57.940 --> 00:34:02.660 line:76%
+The SHAP worker is a separate process that takes its jobs from the database.
+
+00:34:03.140 --> 00:34:08.300 line:76%
+And an optional component writes a plain-language explanation using a language model.
+
+00:34:09.390 --> 00:34:14.760 line:76%
+The dashboard only displays. It does not load the model or open the database.
+
+00:34:15.260 --> 00:34:17.070 line:76%
+The backend owns all the logic.
+
+00:34:17.580 --> 00:34:22.120 line:76%
+So one reading has one result, whatever the screen.
+
+00:34:22.620 --> 00:34:27.270 line:76%
+A real sensor or a phone app could use the same service.
+
+00:34:27.780 --> 00:34:33.140 line:76%
+And if the user closes the browser, detection and storage continue in the background.
+
+00:34:34.230 --> 00:34:38.180 line:76%
+GET reads information, such as the model name and threshold.
+
+00:34:38.700 --> 00:34:48.090 line:76%
+POST sends data, such as the six readings. Note that the risk assessment request is a POST, yet it stores nothing.
+
+00:34:48.580 --> 00:34:52.640 line:76%
+Data travels as JSON: names and values.
+
+00:34:53.140 --> 00:34:57.450 line:76%
+The endpoints are spread over seven files, one per topic.
+
+00:34:57.940 --> 00:35:04.210 line:76%
+The schema describes the request's shape and limits, so mistakes are rejected before they reach the model.
+
+00:35:05.310 --> 00:35:14.500 line:76%
+A request arrives with six readings. First Pydantic checks types and limits, and that the process is hotter than the air.
+
+00:35:14.980 --> 00:35:18.090 line:76%
+Then we confirm that the threshold belongs to the current model.
+
+00:35:18.580 --> 00:35:23.320 line:76%
+Then the reading passes through the whole pipeline and the trees give their opinions.
+
+00:35:23.820 --> 00:35:29.000 line:76%
+A score of 0.98 comes out, and we compare it with the threshold.
+
+00:35:29.500 --> 00:35:31.560 line:76%
+The risk level and recommendation are calculated.
+
+00:35:32.060 --> 00:35:35.260 line:76%
+And the response returns as JSON with a success code.
+
+00:35:36.350 --> 00:35:41.390 line:76%
+Code 200 is success, and 201 means a live reading was recorded.
+
+00:35:41.900 --> 00:35:48.210 line:76%
+202 means we accepted the request and will process it later, which is what happens with SHAP.
+
+00:35:48.700 --> 00:35:51.800 line:76%
+401 means the key is wrong.
+
+00:35:52.300 --> 00:36:04.330 line:76%
+422 means the user made a mistake, such as a torque of 500 when the maximum is 200. 429 means the queue is full.
+
+00:36:04.820 --> 00:36:15.020 line:76%
+503 means the problem is on our side. The difference between client and server errors matters, and the message reveals no internal details.
+
+00:36:16.110 --> 00:36:24.270 line:76%
+We use SQLite: one file, no server. One table for readings and one for anomaly records, which is the prediction history.
+
+00:36:24.780 --> 00:36:31.720 line:76%
+One table for SHAP explanations that also acts as a job queue, with a table for the worker's heartbeat.
+
+00:36:32.220 --> 00:36:37.490 line:76%
+Two tables for notifications and events, which the dashboard asks: what is new?
+
+00:36:37.980 --> 00:36:51.210 line:76%
+And two for the language model's reports and the tool-life check. Why SQLite? We have one server and a small team. With several servers we would move to PostgreSQL.
+
+00:36:52.310 --> 00:37:02.840 line:76%
+This diagram is from the graduation report: a level zero data flow diagram. The arrows are data moving, not commands.
+
+00:37:03.340 --> 00:37:12.330 line:76%
+It has five numbered processes. Notice that anomaly detection and prediction take the same reading, each independently.
+
+00:37:12.820 --> 00:37:19.160 line:76%
+It has two data stores: one for all readings and records, and one for explanations and reports.
+
+00:37:19.660 --> 00:37:25.860 line:76%
+The language model provider is outside the system boundary, and we contact it only on request.
+
+00:37:26.950 --> 00:37:33.790 line:76%
+And this is the entity relationship diagram. Always start explaining from the middle, from the anomalies table.
+
+00:37:34.300 --> 00:37:47.620 line:76%
+Each reading has at most one anomaly record, and each record has at most one SHAP explanation and one AI report per language. UNIQUE constraints in the database guarantee this.
+
+00:37:48.710 --> 00:37:56.830 line:76%
+Computing an explanation is slower than predicting. So when the user asks for one, we write a row in the table and reply immediately.
+
+00:37:57.340 --> 00:38:01.380 line:76%
+The worker takes critical jobs first, then the oldest.
+
+00:38:01.900 --> 00:38:03.400 line:76%
+It computes the exact values.
+
+00:38:03.900 --> 00:38:06.230 line:76%
+It saves the result and notifies the user.
+
+00:38:06.740 --> 00:38:09.760 line:76%
+If a job fails, it retries up to three times.
+
+00:38:10.260 --> 00:38:16.560 line:76%
+If the worker dies, the system notices the missing heartbeat and returns its job to the queue.
+
+00:38:17.060 --> 00:38:26.740 line:76%
+And because the queue is in the database, jobs survive a restart. This is asynchronous processing without an extra service.
+
+00:38:27.830 --> 00:38:39.430 line:76%
+This is a real screenshot of the Machine Prediction page. We entered the high load example and got a score of 0.952 and high risk.
+
+00:38:39.940 --> 00:38:53.030 line:76%
+Notice that the four results are separate: prediction, risk, range check and anomaly. They are never merged. This page is a demonstration and stores nothing.
+
+00:38:54.110 --> 00:39:03.120 line:76%
+This is live monitoring. Five virtual machines send a reading every two seconds, clearly labelled as simulated data.
+
+00:39:03.620 --> 00:39:13.280 line:76%
+And this is the log of detected cases. Each shows the reason, severity and both scores, and from here the user requests an explanation or acknowledges it.
+
+00:39:14.390 --> 00:39:23.010 line:76%
+The system has an optional key of at least 16 characters, compared in a way that reveals nothing through response time.
+
+00:39:23.500 --> 00:39:25.610 line:76%
+It strictly validates every input.
+
+00:39:26.100 --> 00:39:28.840 line:76%
+Error messages do not reveal file paths.
+
+00:39:29.340 --> 00:39:31.300 line:76%
+But the dashboard has no login.
+
+00:39:31.780 --> 00:39:38.070 line:76%
+And there is no encryption or limit on the number of requests. So it belongs only on a trusted internal network.
+
+00:39:39.150 --> 00:39:45.680 line:76%
+Simply put: the system is like a bank. The user stands at the counter, which is the dashboard.
+
+00:39:46.180 --> 00:39:49.960 line:76%
+The clerk behind the counter is the API, who checks and carries out the request.
+
+00:39:50.460 --> 00:39:53.820 line:76%
+The records are in the vault, and only the clerk enters it.
+
+00:39:55.350 --> 00:40:03.820 line:76%
+The repository has 655 files, but you need to understand about twenty. The heart is the src folder.
+
+00:40:04.300 --> 00:40:06.990 line:76%
+Around it are api for the service and ui for the dashboard.
+
+00:40:07.500 --> 00:40:10.350 line:76%
+And models and data for the ready-made files.
+
+00:40:10.860 --> 00:40:21.290 line:76%
+Then tests, experiments and results. Remember that no production file imports the experiments, and a test verifies it.
+
+00:40:22.390 --> 00:40:33.800 line:76%
+We start with the configuration file. It holds the model's name and parameters, so two parts of the system can never refer to different models.
+
+00:40:34.300 --> 00:40:42.850 line:76%
+The preprocessing file loads, checks and splits the data, and raises an error if it finds a forbidden column.
+
+00:40:43.340 --> 00:40:54.150 line:76%
+The feature engineering file defines the three formulas once and is saved inside the model. So the calculation cannot differ between training and production.
+
+00:40:54.660 --> 00:40:59.880 line:76%
+The training file brings it all together, trains, and saves the final model.
+
+00:41:00.990 --> 00:41:09.650 line:76%
+The threshold selection file produced the number 0.45. It is the file you will be asked about most.
+
+00:41:10.140 --> 00:41:16.090 line:76%
+The integrity file is small, but it protects the whole system from a threshold that does not belong to the model.
+
+00:41:16.580 --> 00:41:26.630 line:76%
+The prediction file is the heart of the runtime. It validates, computes the score, decides, and explains on request. Every path goes through it.
+
+00:41:27.140 --> 00:41:31.200 line:76%
+The risk file translates the result into a level and a recommendation.
+
+00:41:32.310 --> 00:41:36.530 line:76%
+The live file is the most important runtime path. Every live reading enters here.
+
+00:41:37.020 --> 00:41:40.690 line:76%
+The anomaly detection file trains, saves and runs the detector.
+
+00:41:41.180 --> 00:41:49.030 line:76%
+The policy file is very short, yet it raised live detection from 35 to 41.
+
+00:41:49.540 --> 00:41:55.300 line:76%
+The store file is the largest in src. All database access is there.
+
+00:41:55.820 --> 00:41:58.860 line:76%
+The worker computes explanations away from the service.
+
+00:41:59.340 --> 00:42:08.840 line:76%
+The API client is the only place where pages contact the service. If the server address changes, one environment variable changes.
+
+00:42:09.950 --> 00:42:14.250 line:76%
+Let us connect the files with an example. The dashboard starts from the app file.
+
+00:42:14.740 --> 00:42:16.290 line:76%
+It calls the API client.
+
+00:42:16.780 --> 00:42:19.200 line:76%
+The request reaches a file in the routes folder.
+
+00:42:19.700 --> 00:42:21.470 line:76%
+That calls the prediction engine.
+
+00:42:21.980 --> 00:42:27.520 line:76%
+The engine calls risk assessment, and the answer returns the same way.
+
+00:42:28.020 --> 00:42:34.540 line:76%
+If the professor asks where something happens, follow this path and you will find the file.
+
+00:42:36.110 --> 00:42:44.150 line:76%
+Python is the language of the whole project. So the code that computes features in training is the same code in the service.
+
+00:42:44.660 --> 00:42:46.660 line:76%
+Pandas for tables and NumPy for calculation.
+
+00:42:47.140 --> 00:42:52.980 line:76%
+scikit-learn provides the model, the detector, preprocessing and metrics in one style.
+
+00:42:53.460 --> 00:42:56.810 line:76%
+SHAP for explanations. LIME is an alternative, but it is approximate.
+
+00:42:57.300 --> 00:43:05.390 line:76%
+Joblib saves the model. Remember that the file is tied to the library version, so versions are pinned in the requirements.
+
+00:43:06.470 --> 00:43:13.540 line:76%
+Some libraries were used only in research. The three boosting libraries were for comparison, and the server does not need them.
+
+00:43:14.020 --> 00:43:19.380 line:76%
+imbalanced-learn provides SMOTE, for the previous model and the experiments.
+
+00:43:19.900 --> 00:43:31.420 line:76%
+Optuna for tuning, and TabNet to try deep learning. If asked where you used them, the answer is: in selection, not in production.
+
+00:43:32.510 --> 00:43:39.550 line:76%
+We chose FastAPI because it validates inputs automatically and generates an interactive documentation page.
+
+00:43:40.060 --> 00:43:42.730 line:76%
+Streamlit builds a full dashboard in Python.
+
+00:43:43.220 --> 00:43:46.200 line:76%
+SQLite is enough for one server, with no administration.
+
+00:43:46.700 --> 00:43:50.760 line:76%
+Pytest with GitHub Actions runs the tests on every change.
+
+00:43:51.260 --> 00:43:55.240 line:76%
+Docker ensures that what works on my machine works on the server.
+
+00:43:56.350 --> 00:44:02.670 line:76%
+The system has an optional feature that uses a language model called Qwen through an external service.
+
+00:44:03.180 --> 00:44:07.570 line:76%
+It takes the computed results and writes a five-section explanation.
+
+00:44:08.060 --> 00:44:13.240 line:76%
+Note: it does not predict. Prediction comes from the random forest alone.
+
+00:44:13.740 --> 00:44:18.830 line:76%
+The system checks its reply and rejects it if it reverses the direction of an explanation.
+
+00:44:19.340 --> 00:44:26.350 line:76%
+If it is unavailable, guidance written by fixed rules appears instead. The system is complete without it.
+
+00:44:27.910 --> 00:44:40.650 line:76%
+We ran the test suite while preparing this lecture. 1,022 passed, four were skipped because comparison libraries are not installed here, and nothing failed.
+
+00:44:41.140 --> 00:44:43.790 line:76%
+It includes unit tests that check a single function.
+
+00:44:44.300 --> 00:44:47.050 line:76%
+Integration tests that check several layers together.
+
+00:44:47.540 --> 00:44:50.480 line:76%
+API tests that send real requests.
+
+00:44:50.980 --> 00:44:55.700 line:76%
+And dashboard tests that use mock replies, so they need no server.
+
+00:44:56.790 --> 00:45:04.320 line:76%
+The nicest test retrains the model from scratch and confirms that its predictions match the saved one exactly.
+
+00:45:04.820 --> 00:45:08.160 line:76%
+Another recomputes the threshold from validation data.
+
+00:45:08.660 --> 00:45:21.060 line:76%
+In conftest a guard fingerprints every file in models, results and data, and fails if any test changes one. Every test also has its own temporary database.
+
+00:45:22.150 --> 00:45:24.790 line:76%
+On every change on GitHub an automatic pipeline starts.
+
+00:45:25.300 --> 00:45:27.880 line:76%
+It prepares a clean environment and installs the libraries.
+
+00:45:28.380 --> 00:45:32.840 line:76%
+Then it builds the training file, because that file is not stored in the repository.
+
+00:45:33.340 --> 00:45:39.280 line:76%
+Then it runs all the tests. So the team does not depend on the phrase: it worked on my machine.
+
+00:45:40.390 --> 00:45:47.640 line:76%
+Deployment takes one command. The first service is the API, the only one that reads the secret keys.
+
+00:45:48.140 --> 00:45:52.330 line:76%
+The second is the worker, which shares the database folder with the first.
+
+00:45:52.820 --> 00:45:59.180 line:76%
+The third is the dashboard. The other two start only after the API reports that it is healthy.
+
+00:45:59.660 --> 00:46:11.220 line:76%
+This command builds the image and runs all three on a local server. The repository has no cloud deployment, so do not say it is published on the internet.
+
+00:46:12.310 --> 00:46:26.340 line:76%
+To run it without Docker, use four commands in four windows: the service, the worker, the dashboard, then the simulator. Try them before the day of the defence, not that morning.
+
+00:46:27.910 --> 00:46:32.230 line:76%
+Now the limitations. The first and most important is that the data is synthetic.
+
+00:46:32.740 --> 00:46:36.430 line:76%
+Second, failures are few, so the numbers have a margin.
+
+00:46:36.940 --> 00:46:41.940 line:76%
+Third, tool wear failure cannot be predicted from these readings.
+
+00:46:42.460 --> 00:46:50.310 line:76%
+Fourth, the model never saw overstrain for type H and may raise false alarms in that region.
+
+00:46:50.820 --> 00:46:58.430 line:76%
+Fifth, every reading is independent. We do not see trends or say how many hours remain before a failure.
+
+00:46:59.550 --> 00:47:10.750 line:76%
+The professor may say: applying the published rules directly also detects 41 of 51. So why machine learning?
+
+00:47:11.260 --> 00:47:16.360 line:76%
+The question is fair and the numbers are correct. Even the detected failures are the same.
+
+00:47:16.860 --> 00:47:25.100 line:76%
+But the model did not know these rules. It reached them from examples alone, with almost identical limits.
+
+00:47:25.580 --> 00:47:34.350 line:76%
+In a real factory nobody gives you the rules. This data let us verify that the method learns the right thing.
+
+00:47:35.430 --> 00:47:40.920 line:76%
+The documented next steps begin with confirming the 200-minute limit from maintenance records.
+
+00:47:41.420 --> 00:47:43.250 line:76%
+Then showing the failure type to the technician.
+
+00:47:43.740 --> 00:47:49.290 line:76%
+Then validation on real machine data, the condition for any practical use.
+
+00:47:49.780 --> 00:47:52.990 line:76%
+Then time-based features that see the trend, not just the moment.
+
+00:47:53.500 --> 00:47:57.900 line:76%
+Then full security if the system leaves the internal network.
+
+00:47:59.430 --> 00:48:08.080 line:76%
+Let us gather the story. We started with ten thousand records and 339 failures and split them without leakage.
+
+00:48:08.580 --> 00:48:14.570 line:76%
+We added three physical features and trained a forest of 400 trees without SMOTE.
+
+00:48:15.060 --> 00:48:24.690 line:76%
+We chose the threshold 0.45 because a missed failure costs more. Then we judged once on the test data.
+
+00:48:25.180 --> 00:48:30.610 line:76%
+We explain every decision with exact SHAP values and watch for the unusual with an independent detector.
+
+00:48:31.100 --> 00:48:37.960 line:76%
+We translate the score into risk and a recommendation, delivered through a service, a database and a dashboard.
+
+00:48:38.460 --> 00:48:42.420 line:76%
+We protect it all with tests and state its limits clearly.
+
+00:48:43.510 --> 00:48:52.910 line:76%
+If you forget everything else, remember five sentences. First: we chose the model with Average Precision because failures are rare.
+
+00:48:53.420 --> 00:49:00.110 line:76%
+Second: the threshold comes from validation data, and the number we report comes from the test data.
+
+00:49:00.620 --> 00:49:06.630 line:76%
+Third: the final model has no SMOTE, and explanations use ExactExplainer.
+
+00:49:07.140 --> 00:49:10.650 line:76%
+Fourth: an unusual reading is not necessarily a failure.
+
+00:49:11.140 --> 00:49:15.800 line:76%
+Fifth: the data is synthetic, and we are the first to say so.
+
+00:49:16.910 --> 00:49:26.540 line:76%
+We have reached the end. Open the interactive platform, move the threshold yourself, then try to explain each section out loud.
+
+00:49:27.060 --> 00:49:34.580 line:76%
+Whoever can explain why, and not only what, has understood the project. Good luck in your defence.
