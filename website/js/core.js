@@ -20,7 +20,7 @@ const Store = {
   k: 'mfp-learn-v1', d: { done: {}, quiz: {}, cards: {}, notes: {}, defense: {} },
   load() { try { Object.assign(this.d, JSON.parse(localStorage.getItem(this.k) || '{}')); } catch (e) { /* private mode: memory only */ } },
   save() { try { localStorage.setItem(this.k, JSON.stringify(this.d)); } catch (e) { /* ignore */ } },
-  reset() { this.d = { done: {}, quiz: {}, cards: {}, notes: {}, defense: {} }; this.save(); }
+  reset() { this.d = { done: {}, quiz: {}, cards: {}, notes: {}, defense: {}, mode: this.d.mode }; this.save(); }
 };
 Store.load();
 

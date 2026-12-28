@@ -137,3 +137,13 @@ h1:focus{outline:0}
 .stat .num{font-size:1.75rem;line-height:1.35;color:var(--ink);font-weight:700}
 .links button[data-go],.links button.ar{font-family:inherit;direction:rtl;font-size:.92rem}
 .chart text.rtl{direction:rtl}
+/* docs */
+.docs{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}.docs>nav{position:sticky;top:84px;max-height:calc(100vh - 110px);overflow:auto}.docs>nav a{display:block;color:var(--ink2);text-decoration:none;padding:5px 12px;font-size:.92rem;border-inline-start:2px solid var(--line);line-height:1.6}.docs>nav a:hover{color:var(--ink)}.docs>nav a.on{color:var(--accent);border-color:var(--accent);font-weight:600}
+.docs article>h2:first-of-type{margin-top:.6rem}.docs article h3{margin-top:2.2rem;font-size:1.22rem;scroll-margin-top:90px}.docs article h4{margin:1rem 0 .2rem}
+.doc-fig{margin:16px 0}.doc-fig button{display:block;width:100%;padding:18px;background:#fbfcfc;border:1px solid var(--line);border-radius:10px;cursor:zoom-in}.doc-fig img{background:none;border-radius:0;width:auto;max-width:100%;max-height:620px;margin:auto}
+#zoom{position:fixed;inset:0;z-index:70;background:#060a0bf2;display:none;overflow:auto;padding:24px;cursor:zoom-out}#zoom.on{display:block}#zoom img{background:#fff;padding:20px;border-radius:8px;display:block;margin:auto;max-width:100%;max-height:calc(100vh - 48px)}@media(max-width:700px){#zoom img{max-width:none;max-height:none;width:220%}}
+.swot{--n:2}.en{direction:ltr;text-align:left;color:#c3d3d1;border-inline-start:0;border-left:3px solid var(--line);padding-left:14px;margin:8px 0;max-width:80ch}
+@media(max-width:1000px){.docs{grid-template-columns:minmax(0,1fr)}.docs>nav{position:static;display:flex;flex-wrap:wrap;gap:4px;max-height:none}.docs>nav a{border:1px solid var(--line);border-radius:6px}}
+.simple{background:#12201f;border:1px solid #2f5551;border-radius:12px;padding:20px 24px;margin:20px 0 28px}.simple-h{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}.simple h2{margin:0;color:var(--accent)}.simple .idea{font-size:1.18rem;max-width:none;margin:.7rem 0 1rem}.simple .grid{margin:0}.simple .grid p{background:#0c1716;border-radius:8px;padding:12px 16px;max-width:none}.simple .grid strong{display:block;color:var(--accent);font-size:.92rem}
+details.deep{margin:18px 0;background:none}details.deep>summary h2{display:inline;margin:0;font-size:1.2rem}details.deep>div{padding:14px 20px 20px}
+.script{max-height:360px;overflow:auto;margin-top:10px}.script button{display:block;width:100%;text-align:start;background:none;border:0;border-radius:6px;padding:7px 10px;line-height:1.7}.script button:hover{background:var(--panel2)}.script .mono{color:var(--accent);margin-inline-end:10px}

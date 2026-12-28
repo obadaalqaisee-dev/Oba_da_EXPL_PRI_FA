@@ -46,12 +46,12 @@
  },
  {
   "pass": true,
-  "check": "SMOTE generates points",
+  "check": "tab opens: models",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tab opens: models",
+  "check": "SMOTE generates points",
   "detail": ""
  },
  {
@@ -86,6 +86,11 @@
  },
  {
   "pass": true,
+  "check": "every component explains itself (train)",
+  "detail": "11/11"
+ },
+ {
+  "pass": true,
   "check": "tab opens: modes",
   "detail": ""
  },
@@ -96,17 +101,7 @@
  },
  {
   "pass": true,
-  "check": "every component explains itself (train)",
-  "detail": "11/11"
- },
- {
-  "pass": true,
   "check": "removal mode dims dependents",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "tab opens: risk",
   "detail": ""
  },
  {
@@ -116,7 +111,17 @@
  },
  {
   "pass": true,
+  "check": "tab opens: risk",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "tab opens: engineering",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "file chip opens explorer",
   "detail": ""
  },
  {
@@ -127,11 +132,6 @@
  {
   "pass": true,
   "check": "tab opens: testing",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "file chip opens explorer",
   "detail": ""
  },
  {
@@ -147,6 +147,11 @@
  {
   "pass": true,
   "check": "tab opens: files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: docs",
   "detail": ""
  },
  {
@@ -206,12 +211,12 @@
  },
  {
   "pass": true,
-  "check": "click places a point",
+  "check": "tree path drawn",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tree path drawn",
+  "check": "click places a point",
   "detail": ""
  },
  {
@@ -231,12 +236,12 @@
  },
  {
   "pass": true,
-  "check": "chart tooltip",
+  "check": "metric switch",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "metric switch",
+  "check": "chart tooltip",
   "detail": ""
  },
  {
@@ -316,12 +321,12 @@
  },
  {
   "pass": true,
-  "check": "test groups",
+  "check": "tool-life check raises to MEDIUM",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tool-life check raises to MEDIUM",
+  "check": "test groups",
   "detail": ""
  },
  {
@@ -346,12 +351,12 @@
  },
  {
   "pass": true,
-  "check": "validation table",
+  "check": "HIGH band follows the threshold",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "HIGH band follows the threshold",
+  "check": "validation table",
   "detail": ""
  },
  {
@@ -456,16 +461,6 @@
  },
  {
   "pass": true,
-  "check": "50+ defense questions",
-  "detail": "66"
- },
- {
-  "pass": true,
-  "check": "answer reveals",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "search by function opens file",
   "detail": ""
  },
@@ -476,12 +471,12 @@
  },
  {
   "pass": true,
-  "check": "flashcard flips and counts",
+  "check": "empty state",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "empty state",
+  "check": "flashcard flips and counts",
   "detail": ""
  },
  {
@@ -491,23 +486,13 @@
  },
  {
   "pass": true,
-  "check": "self-rating saved",
-  "detail": ""
+  "check": "important filter",
+  "detail": "65 ملف"
  },
  {
   "pass": true,
   "check": "cards reset",
   "detail": ""
- },
- {
-  "pass": true,
-  "check": "review filter",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "important filter",
-  "detail": "65 ملف"
  },
  {
   "pass": true,
@@ -517,21 +502,6 @@
  {
   "pass": true,
   "check": "every file has an explanation",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "hard filter",
-  "detail": "20"
- },
- {
-  "pass": true,
-  "check": "topic filter",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "random question",
   "detail": ""
  },
  {
@@ -576,8 +546,13 @@
  },
  {
   "pass": true,
-  "check": "final exam scored",
+  "check": "five documentation chapters",
   "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "13 report diagrams load",
+  "detail": "13 "
  },
  {
   "pass": true,
@@ -586,7 +561,7 @@
  },
  {
   "pass": true,
-  "check": "weak section suggested",
+  "check": "docs deep link",
   "detail": ""
  },
  {
@@ -595,9 +570,9 @@
   "detail": ""
  },
  {
-  "pass": false,
+  "pass": true,
   "check": "model answers satisfy their own rubric",
-  "detail": "9/10"
+  "detail": "10/10"
  },
  {
   "pass": true,
@@ -616,7 +591,22 @@
  },
  {
   "pass": true,
+  "check": "diagram zoom",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "zoom closes",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "quiz risk",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "requirement links to its file",
   "detail": ""
  },
  {
@@ -646,7 +636,12 @@
  },
  {
   "pass": true,
-  "check": "progress 14 / 14",
+  "check": "quiz docs",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "progress 15 / 15",
   "detail": ""
  },
  {
@@ -672,6 +667,31 @@
  {
   "pass": true,
   "check": "search finds files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "50+ defense questions",
+  "detail": "80"
+ },
+ {
+  "pass": true,
+  "check": "every question is translated",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "question search",
+  "detail": ""
+ },
+ {
+  "pass": false,
+  "check": "English only",
+  "detail": ""
+ },
+ {
+  "pass": false,
+  "check": "answer reveals",
   "detail": ""
  },
  {
@@ -710,6 +730,11 @@
   "detail": ""
  },
  {
+  "pass": false,
+  "check": "defense_exam completed",
+  "detail": "page.click: Timeout 6000ms exceeded."
+ },
+ {
   "pass": true,
   "check": "no horizontal overflow at 768px",
   "detail": ""
@@ -725,8 +750,8 @@
   "detail": ""
  },
  {
-  "pass": true,
+  "pass": false,
   "check": "no console errors or failed requests",
-  "detail": ""
+  "detail": "Cannot read properties of null (reading 'dataset') ; Cannot read properties of null (reading 'dataset')"
  }
 ]
