@@ -1,0 +1,732 @@
+[
+ {
+  "pass": true,
+  "check": "normal preset is LOW",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: home",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "overstrain preset scored by the real forest",
+  "detail": "score 0.9813"
+ },
+ {
+  "pass": true,
+  "check": "400 tree cells",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: architecture",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "histogram for every feature",
+  "detail": "8/8"
+ },
+ {
+  "pass": true,
+  "check": "sliders and type change the score",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: data",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "engineered feature recomputed",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "SMOTE generates points",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: models",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "SMOTE reset",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: evaluation",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "every component explains itself (run)",
+  "detail": "11/11"
+ },
+ {
+  "pass": true,
+  "check": "leakage exercise",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: shap",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: anomaly",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: modes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "reading journey animates",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "every component explains itself (train)",
+  "detail": "11/11"
+ },
+ {
+  "pass": true,
+  "check": "removal mode dims dependents",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: risk",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "relationship chips navigate",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: engineering",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tree click opens tree 58",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: testing",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "file chip opens explorer",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: tech",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: limits",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: cards",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: glossary",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: explain",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: defense",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: exam",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tab opens: videos",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "next button",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "previous button",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "validation at 0.45",
+  "detail": "1449/0/10/41"
+ },
+ {
+  "pass": true,
+  "check": "test at 0.45",
+  "detail": "1930/2/12/56"
+ },
+ {
+  "pass": true,
+  "check": "test-set warning shown",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "click places a point",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tree path drawn",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "threshold slider changes the matrix",
+  "detail": "1849/83/6/62"
+ },
+ {
+  "pass": true,
+  "check": "k slider",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "confusion cells list records",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "chart tooltip",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "metric switch",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "click on chart sets threshold",
+  "detail": "0.47"
+ },
+ {
+  "pass": true,
+  "check": "V2 table switches",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "real LOF flags odd temperature gap only",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "beta slider",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "additivity shown: base + sum = score",
+  "detail": "0.981283 = 0.981283"
+ },
+ {
+  "pass": true,
+  "check": "typical-looking failure",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "policy: both",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "stale result flagged",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "policy: detector down still records failure",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "all algorithm cards",
+  "detail": "10/10"
+ },
+ {
+  "pass": true,
+  "check": "recomputed exactly",
+  "detail": "0.546708 = 0.546708"
+ },
+ {
+  "pass": true,
+  "check": "full coalition equals the score",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "dependence scatter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "project SHAP plots load",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "0.05 is LOW",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "test groups",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tool-life check raises to MEDIUM",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "at the threshold is HIGH",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "docker services",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "five failure modes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "test table: TWF 1 of 10",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "validation table",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "HIGH band follows the threshold",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "band chart toggles",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "technologies listed",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "limit expands",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "request risk / ok",
+  "detail": "HTTP 200"
+ },
+ {
+  "pass": true,
+  "check": "request risk / bad",
+  "detail": "HTTP 422"
+ },
+ {
+  "pass": true,
+  "check": "request risk / range",
+  "detail": "HTTP 422"
+ },
+ {
+  "pass": true,
+  "check": "request risk / key",
+  "detail": "HTTP 401"
+ },
+ {
+  "pass": true,
+  "check": "request risk / sha",
+  "detail": "HTTP 503"
+ },
+ {
+  "pass": true,
+  "check": "request explain / ok",
+  "detail": "HTTP 200"
+ },
+ {
+  "pass": true,
+  "check": "request live / ok",
+  "detail": "HTTP 201"
+ },
+ {
+  "pass": true,
+  "check": "request live / sha",
+  "detail": "HTTP 201"
+ },
+ {
+  "pass": true,
+  "check": "request meta / ok",
+  "detail": "HTTP 200"
+ },
+ {
+  "pass": true,
+  "check": "request meta / sha",
+  "detail": "HTTP 503"
+ },
+ {
+  "pass": true,
+  "check": "request risk / odd",
+  "detail": "HTTP 200"
+ },
+ {
+  "pass": true,
+  "check": "endpoint filter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "eight tables",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "worker stopped: jobs wait",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "critical first",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "live readings unaffected",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "all tracked files listed",
+  "detail": "655 ملف"
+ },
+ {
+  "pass": true,
+  "check": "50+ defense questions",
+  "detail": "66"
+ },
+ {
+  "pass": true,
+  "check": "answer reveals",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "search by function opens file",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "nine answers",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "flashcard flips and counts",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "empty state",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz home",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "self-rating saved",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "cards reset",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "review filter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "important filter",
+  "detail": "65 ملف"
+ },
+ {
+  "pass": true,
+  "check": "dependency graph navigates",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "every file has an explanation",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "hard filter",
+  "detail": "20"
+ },
+ {
+  "pass": true,
+  "check": "topic filter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "random question",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "glossary filter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "deep link",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz architecture",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "explain asks for text",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "explain rubric",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "model explanation",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz data",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz models",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "final exam scored",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz evaluation",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "weak section suggested",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "timer runs",
+  "detail": ""
+ },
+ {
+  "pass": false,
+  "check": "model answers satisfy their own rubric",
+  "detail": "9/10"
+ },
+ {
+  "pass": true,
+  "check": "quiz shap",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz anomaly",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz modes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz risk",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz engineering",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz testing",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz tech",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz limits",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "progress 14 / 14",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "progress survives reload",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "manual toggle",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "wrong answer explained",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "reset",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "search finds files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "enter opens result",
+  "detail": "#files/src/monitoring_store.py"
+ },
+ {
+  "pass": true,
+  "check": "search finds sections",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "escape closes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "no horizontal overflow at 390px",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "no missing images or broken links",
+  "detail": ""
+ },
+ {
+  "pass": false,
+  "check": "two videos registered",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "mobile menu at 390px",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "no horizontal overflow at 768px",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "mobile menu at 768px",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "no horizontal overflow at 1920px",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "no console errors or failed requests",
+  "detail": ""
+ }
+]
