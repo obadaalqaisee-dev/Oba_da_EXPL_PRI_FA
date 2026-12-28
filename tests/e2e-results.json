@@ -31,17 +31,12 @@
  },
  {
   "pass": true,
-  "check": "tab opens: data",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "sliders and type change the score",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tab opens: models",
+  "check": "tab opens: data",
   "detail": ""
  },
  {
@@ -56,7 +51,7 @@
  },
  {
   "pass": true,
-  "check": "tab opens: evaluation",
+  "check": "tab opens: models",
   "detail": ""
  },
  {
@@ -66,8 +61,18 @@
  },
  {
   "pass": true,
+  "check": "tab opens: evaluation",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "every component explains itself (run)",
   "detail": "11/11"
+ },
+ {
+  "pass": true,
+  "check": "leakage exercise",
+  "detail": ""
  },
  {
   "pass": true,
@@ -76,7 +81,7 @@
  },
  {
   "pass": true,
-  "check": "leakage exercise",
+  "check": "reading journey animates",
   "detail": ""
  },
  {
@@ -101,7 +106,7 @@
  },
  {
   "pass": true,
-  "check": "reading journey animates",
+  "check": "tree click opens tree 58",
   "detail": ""
  },
  {
@@ -111,22 +116,17 @@
  },
  {
   "pass": true,
-  "check": "relationship chips navigate",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "tab opens: engineering",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tab opens: testing",
+  "check": "relationship chips navigate",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tree click opens tree 58",
+  "check": "tab opens: testing",
   "detail": ""
  },
  {
@@ -206,6 +206,11 @@
  },
  {
   "pass": true,
+  "check": "tree path drawn",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "test at 0.45",
   "detail": "1930/2/12/56"
  },
@@ -221,11 +226,6 @@
  },
  {
   "pass": true,
-  "check": "tree path drawn",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "threshold slider changes the matrix",
   "detail": "1849/83/6/62"
  },
@@ -236,8 +236,23 @@
  },
  {
   "pass": true,
+  "check": "metric switch",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "V2 table switches",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "confusion cells list records",
   "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "additivity shown: base + sum = score",
+  "detail": "0.981283 = 0.981283"
  },
  {
   "pass": true,
@@ -246,7 +261,7 @@
  },
  {
   "pass": true,
-  "check": "metric switch",
+  "check": "real LOF flags odd temperature gap only",
   "detail": ""
  },
  {
@@ -256,12 +271,7 @@
  },
  {
   "pass": true,
-  "check": "real LOF flags odd temperature gap only",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "V2 table switches",
+  "check": "stale result flagged",
   "detail": ""
  },
  {
@@ -276,8 +286,8 @@
  },
  {
   "pass": true,
-  "check": "additivity shown: base + sum = score",
-  "detail": "0.981283 = 0.981283"
+  "check": "recomputed exactly",
+  "detail": "0.546708 = 0.546708"
  },
  {
   "pass": true,
@@ -291,18 +301,8 @@
  },
  {
   "pass": true,
-  "check": "stale result flagged",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "all algorithm cards",
   "detail": "10/10"
- },
- {
-  "pass": true,
-  "check": "recomputed exactly",
-  "detail": "0.546708 = 0.546708"
  },
  {
   "pass": true,
@@ -346,6 +346,16 @@
  },
  {
   "pass": true,
+  "check": "HIGH band follows the threshold",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "band chart toggles",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "five failure modes",
   "detail": ""
  },
@@ -356,17 +366,7 @@
  },
  {
   "pass": true,
-  "check": "HIGH band follows the threshold",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "validation table",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "band chart toggles",
   "detail": ""
  },
  {
@@ -506,13 +506,13 @@
  },
  {
   "pass": true,
-  "check": "all 320 voice clips play",
-  "detail": "320/320"
+  "check": "deep link",
+  "detail": ""
  },
  {
   "pass": true,
-  "check": "deep link",
-  "detail": ""
+  "check": "all 320 voice clips play",
+  "detail": "320/320"
  },
  {
   "pass": true,
@@ -546,6 +546,11 @@
  },
  {
   "pass": true,
+  "check": "docs deep link",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "table of contents",
   "detail": ""
  },
@@ -557,11 +562,6 @@
  {
   "pass": true,
   "check": "English-only book",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "docs deep link",
   "detail": ""
  },
  {
@@ -602,11 +602,16 @@
  {
   "pass": true,
   "check": "mock defense of 10 ends with a report",
-  "detail": "38%"
+  "detail": "42%"
  },
  {
   "pass": true,
   "check": "search finds files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz home",
   "detail": ""
  },
  {
@@ -631,13 +636,8 @@
  },
  {
   "pass": true,
-  "check": "quiz home",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "English only",
-  "detail": ""
+  "check": "enter opens result",
+  "detail": "#files/src/monitoring_store.py"
  },
  {
   "pass": true,
@@ -646,13 +646,8 @@
  },
  {
   "pass": true,
-  "check": "answer reveals",
+  "check": "English only",
   "detail": ""
- },
- {
-  "pass": true,
-  "check": "enter opens result",
-  "detail": "#files/src/monitoring_store.py"
  },
  {
   "pass": true,
@@ -666,12 +661,17 @@
  },
  {
   "pass": true,
-  "check": "self-rating saved",
+  "check": "answer reveals",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "review filter",
+  "check": "quiz architecture",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "self-rating saved",
   "detail": ""
  },
  {
@@ -681,13 +681,13 @@
  },
  {
   "pass": true,
-  "check": "hard filter",
-  "detail": "26"
+  "check": "review filter",
+  "detail": ""
  },
  {
   "pass": true,
-  "check": "quiz architecture",
-  "detail": ""
+  "check": "hard filter",
+  "detail": "26"
  },
  {
   "pass": true,
@@ -731,16 +731,6 @@
  },
  {
   "pass": true,
-  "check": "final exam scored",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "weak section suggested",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "timer runs",
   "detail": ""
  },
@@ -751,7 +741,17 @@
  },
  {
   "pass": true,
+  "check": "final exam scored",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "quiz shap",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "weak section suggested",
   "detail": ""
  },
  {

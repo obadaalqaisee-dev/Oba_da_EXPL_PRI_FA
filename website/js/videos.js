@@ -5,6 +5,7 @@ SEC('videos', {
   lead: 'فيديوهان بالعربية. الترجمة العربية مكتوبة داخل الصورة، والإنجليزية تُشغَّل من الزر. الصوت مولّد آليًا.',
   html: '<div id="z-l"></div>',
   mount(r) {
+    const wrap = t => t.split(' ').reduce((a, w) => { const l = a[a.length - 1]; (l + ' ' + w).length > 58 ? a.push(w) : a[a.length - 1] = (l + ' ' + w).trim(); return a; }, ['']).join('\n');
     const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
     const card = (v, i) => `<section class="panel"><h3>${v.title}</h3><p class="small muted">${v.desc} المدة: <span class="mono">${v.length}</span></p>
       <video controls preload="metadata" playsinline poster="${v.poster}" src="${v.src}"></video>
@@ -21,7 +22,7 @@ SEC('videos', {
     vs.forEach((v, i) => {
       v.onerror = () => { v.nextElementSibling.hidden = false; };
       const t = v.addTextTrack('subtitles', 'English', 'en');
-      VIDEOS[i].cues.forEach(c => { if (c[3]) { const q = new VTTCue(c[0], c[1], c[3]); q.snapToLines = false; q.line = 76; t.addCue(q); } });
+      VIDEOS[i].cues.forEach(c => { if (c[3]) { const q = new VTTCue(c[0], c[1], wrap(c[3])); q.snapToLines = false; q.line = 84; q.lineAlign = 'end'; t.addCue(q); } });
       t.mode = 'disabled';
       $(`[data-en="${i}"]`, r).onclick = e => { const on = t.mode !== 'showing'; t.mode = on ? 'showing' : 'disabled'; e.target.setAttribute('aria-pressed', on); };
     });

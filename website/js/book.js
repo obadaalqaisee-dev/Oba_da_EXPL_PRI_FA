@@ -6,10 +6,14 @@ SEC('book', {
   mount(r) {
     const S = Store.d.defense, body = $('#b-body', r), chapters = [...new Set(DEFENSE.map(d => d[0]))];
     let at = Math.min(Store.d.page || 0, DEFENSE.length - 1), mock = null, open = false, t0 = 0, tick, lang = Store.d.lang || 'both';
-    const au = new Audio(), stop = () => { au.pause(); $$('[data-say]', r).forEach(b => b.setAttribute('aria-pressed', 'false')); };
+    const au = new Audio(), stop = () => { clearTimeout(au.end); au.pause(); $$('[data-say]', r).forEach(b => b.setAttribute('aria-pressed', 'false')); };
     au.onended = stop;
     const ar = () => lang !== 'en', en = () => lang !== 'ar';
-    const say = k => { const b = $(`[data-say=${k}]`, r), on = b && b.getAttribute('aria-pressed') === 'true'; stop(); if (on || !b) return; au.src = `assets/voice/${at}_${k}.mp3`; b.setAttribute('aria-pressed', 'true'); au.play().catch(() => stop()); };
+    const say = k => { const b = $(`[data-say=${k}]`, r), on = b && b.getAttribute('aria-pressed') === 'true'; stop(); if (on || !b) return; b.setAttribute('aria-pressed', 'true');
+      const pack = window.D_VOICE; if (!pack) { au.src = `assets/voice/${at}_${k}.mp3`; au.play().catch(() => stop()); return; }
+      /* online copy: all clips of one kind are packed in one file; D_VOICE holds [start, length] */
+      const [from, len] = pack[k][at], go = u => { if (b.getAttribute('aria-pressed') !== 'true') return; au.src = u; au.currentTime = from; au.play().catch(() => stop()); clearTimeout(au.end); au.end = setTimeout(stop, len * 1000 + 350); };
+      (pack.url ||= {})[k] ? go(pack.url[k]) : fetch(`assets/voice/${k}.mp3`).then(x => x.blob()).then(x => go(pack.url[k] = URL.createObjectURL(x))).catch(() => stop()); };
     const listen = (k, t) => `<button class="btn listen" data-say="${k}" aria-pressed="false">${t}</button>`;
     const points = q => [...q[2].replace(/[`*]/g, '').split(/(?<=[.؟])\s+(?=\S)/), q[5].replace(/[`*]/g, '')].map(x => x.trim()).filter(x => x.length > 8).slice(0, 5);
 

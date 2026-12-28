@@ -10,10 +10,10 @@
 أو شغّله من خادم محلي، من المجلد الرئيسي:
 
 ```bash
-python -m http.server 8080
+python serve.py
 ```
 
-ثم افتح `http://localhost:8080/website/`.
+ثم افتح `http://127.0.0.1:8080/website/`. هذا الخادم الصغير يدعم القفز بين فصول الفيديو، بخلاف `python -m http.server`.
 
 ## المحتويات
 
