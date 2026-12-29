@@ -1,40 +1,205 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:03.650 line:76%
-Welcome. This is a quick tour of the redesigned website.
+00:00:00.150 --> 00:00:07.720 line:76%
+Welcome. In this video we tour the learning platform for the machine failure prediction and risk assessment project.
 
-00:00:04.210 --> 00:00:09.900 line:76%
-It opens on a nine-step lesson: one idea per screen, and something to try with your hand.
+00:00:08.490 --> 00:00:16.920 line:76%
+I will open the sections in front of you, press the buttons and change the values. Everything you see is the website itself, running.
 
-00:00:10.450 --> 00:00:15.830 line:76%
-Press Next to move on. Here you press any number on the machine to learn what it means.
+00:00:17.670 --> 00:00:28.290 line:76%
+This is the home page. On the right are the machine's readings, and on the left a grid of 400 squares. Each square is a real decision tree from the project's model.
 
-00:00:16.390 --> 00:00:20.370 line:76%
-In the learning step you do the guessing: did the machine fail or not?
+00:00:29.040 --> 00:00:36.680 line:76%
+The machine is in a normal state now. The score is close to zero and the risk is low. I will press the overload example.
 
-00:00:20.930 --> 00:00:26.430 line:76%
-In the forest step, this button fits a new tool, and the danger disappears in front of you.
+00:00:37.440 --> 00:00:49.870 line:76%
+Most squares turned orange. The score is now 0.98 and the risk is high. The model runs inside the browser, and its results match the Python version.
 
-00:00:26.980 --> 00:00:32.600 line:76%
-The last step gives you the whole story and a short text to say aloud in your defence.
+00:00:50.620 --> 00:00:55.480 line:76%
+What happens if I lower only the torque? Watch the squares fade.
 
-00:00:33.170 --> 00:00:37.280 line:76%
-When you want details, open All sections and choose a topic.
+00:00:56.230 --> 00:01:03.450 line:76%
+Below you will find the problem, the actual test results, and an honest warning that the data is synthetic.
 
-00:00:37.990 --> 00:00:44.460 line:76%
-Every section starts with a yellow box: the idea, an everyday example, and the one thing to remember.
+00:01:04.210 --> 00:01:09.080 line:76%
+And this button plays the reading's journey step by step, from the machine to the explanation.
 
-00:00:45.020 --> 00:00:51.580 line:76%
-Then one topic per screen, with a line on top telling you what to do. Here we move the threshold.
+00:01:09.840 --> 00:01:18.430 line:76%
+The list of sections is on the right. The circle beside each one fills when you finish it, and the bar at the top shows your progress.
 
-00:00:52.140 --> 00:00:56.300 line:76%
-Advanced topics sit on an optional screen of their own. You can skip them.
+00:01:19.190 --> 00:01:25.040 line:76%
+To search, press here or use the keyboard shortcut. I will search for the word threshold.
 
-00:00:56.850 --> 00:01:00.340 line:76%
-At the end, short questions check your understanding.
+00:01:25.790 --> 00:01:32.440 line:76%
+Related files, terms and questions appear. Search covers all of the platform's content.
 
-00:01:00.890 --> 00:01:07.610 line:76%
-Before the defence, open the examiner's book: 80 questions. Choose an answer, then read the explanation.
+00:01:33.190 --> 00:01:41.440 line:76%
+Every section starts with a box called "In simple words". It has the idea in plain language, an everyday example and the most important thing to remember.
 
-00:01:08.160 --> 00:01:11.950 line:76%
-Start now with step one, and take your time. Good luck.
+00:01:42.190 --> 00:01:51.210 line:76%
+Advanced parts are folded under a "Go deeper" heading. If you want everything open, choose "All details". We will continue the tour this way.
+
+00:01:51.960 --> 00:01:59.140 line:76%
+Now the system architecture. This is the runtime path: who sends the request, who calculates and who stores.
+
+00:01:59.900 --> 00:02:10.220 line:76%
+I click the detection policy. Blue feeds this component and yellow depends on it. Below: what it is, why we need it, what it receives and what it produces.
+
+00:02:10.970 --> 00:02:20.100 line:76%
+Now the nicest question: what if we removed it? I switch this on and choose the database, and everything that comes after it fades.
+
+00:02:20.850 --> 00:02:29.150 line:76%
+There is also the training path, from the data file to the final test. Any file name here opens its explanation directly.
+
+00:02:29.900 --> 00:02:37.150 line:76%
+The data section begins with the fourteen columns and the role of each. Green is an input and red is excluded.
+
+00:02:37.900 --> 00:02:46.320 line:76%
+Then the distribution of every feature. This is torque: failures in orange at both ends. I can choose another feature, such as power.
+
+00:02:47.080 --> 00:02:56.660 line:76%
+This is the preprocessing lab. As I move a reading, the engineered features change, then the standardised values exactly as they reach the model.
+
+00:02:57.420 --> 00:03:07.200 line:76%
+Then an interactive explanation of SMOTE. Each press creates a new failure between two real ones. The section makes clear that the final model does not use it.
+
+00:03:07.960 --> 00:03:15.890 line:76%
+And an exercise on data leakage. Giving the model the failure type column: leakage or not? I answer and get the explanation at once.
+
+00:03:16.640 --> 00:03:25.560 line:76%
+The models section shows the deployed model alone first, with its real parameters, so it is not confused with the experimental ones.
+
+00:03:26.340 --> 00:03:35.000 line:76%
+Here we enter a real tree. I change the tree number and see the questions the reading passed through, down to the last leaf.
+
+00:03:35.760 --> 00:03:45.760 line:76%
+Then a comparison of 13 models. Ranked by accuracy they all look excellent. With Average Precision the real difference appears.
+
+00:03:46.510 --> 00:03:53.680 line:76%
+And a card for each algorithm: how it works, how it learns, its strengths and weaknesses, and its role in our project.
+
+00:03:54.440 --> 00:04:02.780 line:76%
+We reach the most important section: the threshold simulator. We are on validation data, and the threshold is 0.45.
+
+00:04:03.540 --> 00:04:13.530 line:76%
+I lower the threshold to 0.05. Look at the confusion matrix: we detect more failures, but false alarms jump.
+
+00:04:14.280 --> 00:04:22.240 line:76%
+And the opposite at 0.90. No false alarms, but more failures escape us. Every threshold has a price.
+
+00:04:23.000 --> 00:04:32.780 line:76%
+I return to 0.45. If I press the missed failures cell, its records appear. Most are of one type: tool wear.
+
+00:04:33.530 --> 00:04:41.870 line:76%
+I can also switch to the test data. A message immediately warns that this is for understanding only, not for choosing a threshold.
+
+00:04:42.620 --> 00:04:49.850 line:76%
+Below we change the value of beta and see how the best threshold moves when we give failure detection more importance.
+
+00:04:50.600 --> 00:05:02.600 line:76%
+The SHAP section answers why. This explains an overload reading: we start from the reference average, then torque and tool wear give the biggest push toward failure.
+
+00:05:03.350 --> 00:05:12.210 line:76%
+I change the reading to low power and the explanation is recalculated: 64 combinations over 100 reference records, in less than a second.
+
+00:05:12.970 --> 00:05:21.820 line:76%
+These buttons show how a value is built. I add torque alone, then speed, and watch how the expected score changes.
+
+00:05:22.570 --> 00:05:29.770 line:76%
+Then the project's original plots with a guide to reading them, and why we use ExactExplainer.
+
+00:05:30.520 --> 00:05:37.840 line:76%
+In anomaly detection I click anywhere on the chart to place a new reading. Lines connect it to its nearest neighbours.
+
+00:05:38.600 --> 00:05:49.150 line:76%
+Here is the real detector beside the failure model. A strange temperature difference makes the reading unusual, yet the model predicts no failure. Two different questions.
+
+00:05:49.910 --> 00:05:59.260 line:76%
+This is the detection policy. I switch on each model's objection and see the record's reason and severity. Even if the detector stops, the failure alert still works.
+
+00:06:00.020 --> 00:06:10.320 line:76%
+The failure modes section. Each mode has its rule and its place on the chart. This is power failure, outside the two dashed lines. And this is overstrain.
+
+00:06:11.080 --> 00:06:21.560 line:76%
+The table shows how many of each mode we detected. The highlighted row is the weak point: 1 of 10 for tool wear, and the section explains the cause and the solution.
+
+00:06:22.310 --> 00:06:29.880 line:76%
+In risk assessment I move the score, and the level goes from low to medium to high, with its recommendation.
+
+00:06:30.630 --> 00:06:40.220 line:76%
+Now a low score, but the tool has been used for 215 minutes. The level rose to medium because of the tool-life check.
+
+00:06:40.980 --> 00:06:49.510 line:76%
+The backend section follows a request from the click to the response. I send a valid reading; it passes through every layer and code 200 returns.
+
+00:06:50.260 --> 00:06:59.770 line:76%
+If I send a torque outside the limits, the request stops at Pydantic with code 422 and never reaches the model.
+
+00:07:00.520 --> 00:07:06.910 line:76%
+Here are all the service's endpoints with a search, then the eight database tables and the columns of each.
+
+00:07:07.660 --> 00:07:15.500 line:76%
+This simulates the SHAP worker. I stop it and add two requests, and they wait. I start it, and it takes the critical one first.
+
+00:07:16.250 --> 00:07:20.050 line:76%
+Then real screenshots of the Streamlit application while running.
+
+00:07:20.800 --> 00:07:29.630 line:76%
+The file explorer covers 655 files from the repository. A coloured dot marks an important file with a full explanation.
+
+00:07:30.390 --> 00:07:39.850 line:76%
+I type a function name, such as decide, and the file containing it appears. I open it and find nine answers: what it is, why it exists and who uses it.
+
+00:07:40.600 --> 00:07:47.740 line:76%
+Below is the relationship map. I click a file in the map to move to it, and so trace the whole project.
+
+00:07:48.500 --> 00:07:56.000 line:76%
+This is the documentation section: the graduation report explained in Arabic chapter by chapter, with its original diagrams.
+
+00:07:56.760 --> 00:08:03.800 line:76%
+The requirements table links each requirement to the file that implements it. Any diagram I click enlarges to fill the screen.
+
+00:08:04.560 --> 00:08:11.390 line:76%
+The last tab compares the report with the code and lists the places to correct before submission.
+
+00:08:12.140 --> 00:08:21.920 line:76%
+The technology section explains each tool: why we chose it, where we used it and what the alternative is. Comparison tools are labelled so they are not confused with production.
+
+00:08:22.680 --> 00:08:32.200 line:76%
+The testing and deployment section shows the test files and the three Docker services. Then the limitations section; read it carefully before the defence.
+
+00:08:32.950 --> 00:08:41.810 line:76%
+Every section ends with check questions. I answer and see the correct choice and the explanation. With 60% or more, the section counts as complete.
+
+00:08:42.560 --> 00:08:48.430 line:76%
+Flashcards: I read the term, say its definition, then flip the card.
+
+00:08:49.190 --> 00:08:57.780 line:76%
+In "Explain it yourself" I write my explanation, and it checks whether I mentioned the main points. It is a keyword check, not artificial intelligence.
+
+00:08:58.540 --> 00:09:08.360 line:76%
+And this is the most important section before the defence: the examiner's book. On every page the examiner asks a question aloud, in Arabic and English.
+
+00:09:09.110 --> 00:09:17.490 line:76%
+Under the question are four options in both languages. I pick a wrong one on purpose: it turns red, and the right one turns green.
+
+00:09:18.240 --> 00:09:26.020 line:76%
+The facing page shows the model answer in Arabic and English, then the technical explanation and an example from the project.
+
+00:09:26.780 --> 00:09:30.880 line:76%
+The table of contents shows the chapters and how much of each I have mastered.
+
+00:09:31.630 --> 00:09:40.440 line:76%
+When you are ready, start a mock defence: ten questions, the hardest last, 90 seconds each, then a full result.
+
+00:09:41.200 --> 00:09:47.090 line:76%
+If you want a quick list for search and review, all the questions are in this section.
+
+00:09:47.840 --> 00:09:53.220 line:76%
+Then the final exam. At the end you learn which sections you need to review.
+
+00:09:53.970 --> 00:10:01.010 line:76%
+My advice: two sections a day with their questions. Watch the first video too; it explains the application itself.
+
+00:10:01.760 --> 00:10:05.330 line:76%
+Then practise the questions out loud. Good luck.
