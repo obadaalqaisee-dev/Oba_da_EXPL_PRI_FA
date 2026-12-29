@@ -1,0 +1,271 @@
+1
+00:00:00,150 --> 00:00:07,720
+Welcome. In this video we tour the learning platform for the machine failure prediction and risk assessment project.
+
+2
+00:00:08,490 --> 00:00:16,920
+I will open the sections in front of you, press the buttons and change the values. Everything you see is the website itself, running.
+
+3
+00:00:17,670 --> 00:00:28,290
+This is the home page. On the right are the machine's readings, and on the left a grid of 400 squares. Each square is a real decision tree from the project's model.
+
+4
+00:00:29,040 --> 00:00:36,680
+The machine is in a normal state now. The score is close to zero and the risk is low. I will press the overload example.
+
+5
+00:00:37,440 --> 00:00:49,870
+Most squares turned orange. The score is now 0.98 and the risk is high. The model runs inside the browser, and its results match the Python version.
+
+6
+00:00:50,620 --> 00:00:55,480
+What happens if I lower only the torque? Watch the squares fade.
+
+7
+00:00:56,230 --> 00:01:03,450
+Below you will find the problem, the actual test results, and an honest warning that the data is synthetic.
+
+8
+00:01:04,210 --> 00:01:09,080
+And this button plays the reading's journey step by step, from the machine to the explanation.
+
+9
+00:01:09,840 --> 00:01:18,430
+The list of sections is on the right. The circle beside each one fills when you finish it, and the bar at the top shows your progress.
+
+10
+00:01:19,190 --> 00:01:25,040
+To search, press here or use the keyboard shortcut. I will search for the word threshold.
+
+11
+00:01:25,790 --> 00:01:32,440
+Related files, terms and questions appear. Search covers all of the platform's content.
+
+12
+00:01:33,190 --> 00:01:41,440
+Every section starts with a box called "In simple words". It has the idea in plain language, an everyday example and the most important thing to remember.
+
+13
+00:01:42,190 --> 00:01:51,210
+Advanced parts are folded under a "Go deeper" heading. If you want everything open, choose "All details". We will continue the tour this way.
+
+14
+00:01:51,960 --> 00:01:59,140
+Now the system architecture. This is the runtime path: who sends the request, who calculates and who stores.
+
+15
+00:01:59,900 --> 00:02:10,220
+I click the detection policy. Blue feeds this component and yellow depends on it. Below: what it is, why we need it, what it receives and what it produces.
+
+16
+00:02:10,970 --> 00:02:20,100
+Now the nicest question: what if we removed it? I switch this on and choose the database, and everything that comes after it fades.
+
+17
+00:02:20,850 --> 00:02:29,150
+There is also the training path, from the data file to the final test. Any file name here opens its explanation directly.
+
+18
+00:02:29,900 --> 00:02:37,150
+The data section begins with the fourteen columns and the role of each. Green is an input and red is excluded.
+
+19
+00:02:37,900 --> 00:02:46,320
+Then the distribution of every feature. This is torque: failures in orange at both ends. I can choose another feature, such as power.
+
+20
+00:02:47,080 --> 00:02:56,660
+This is the preprocessing lab. As I move a reading, the engineered features change, then the standardised values exactly as they reach the model.
+
+21
+00:02:57,420 --> 00:03:07,200
+Then an interactive explanation of SMOTE. Each press creates a new failure between two real ones. The section makes clear that the final model does not use it.
+
+22
+00:03:07,960 --> 00:03:15,890
+And an exercise on data leakage. Giving the model the failure type column: leakage or not? I answer and get the explanation at once.
+
+23
+00:03:16,640 --> 00:03:25,560
+The models section shows the deployed model alone first, with its real parameters, so it is not confused with the experimental ones.
+
+24
+00:03:26,340 --> 00:03:35,000
+Here we enter a real tree. I change the tree number and see the questions the reading passed through, down to the last leaf.
+
+25
+00:03:35,760 --> 00:03:45,760
+Then a comparison of 13 models. Ranked by accuracy they all look excellent. With Average Precision the real difference appears.
+
+26
+00:03:46,510 --> 00:03:53,680
+And a card for each algorithm: how it works, how it learns, its strengths and weaknesses, and its role in our project.
+
+27
+00:03:54,440 --> 00:04:02,780
+We reach the most important section: the threshold simulator. We are on validation data, and the threshold is 0.45.
+
+28
+00:04:03,540 --> 00:04:13,530
+I lower the threshold to 0.05. Look at the confusion matrix: we detect more failures, but false alarms jump.
+
+29
+00:04:14,280 --> 00:04:22,240
+And the opposite at 0.90. No false alarms, but more failures escape us. Every threshold has a price.
+
+30
+00:04:23,000 --> 00:04:32,780
+I return to 0.45. If I press the missed failures cell, its records appear. Most are of one type: tool wear.
+
+31
+00:04:33,530 --> 00:04:41,870
+I can also switch to the test data. A message immediately warns that this is for understanding only, not for choosing a threshold.
+
+32
+00:04:42,620 --> 00:04:49,850
+Below we change the value of beta and see how the best threshold moves when we give failure detection more importance.
+
+33
+00:04:50,600 --> 00:05:02,600
+The SHAP section answers why. This explains an overload reading: we start from the reference average, then torque and tool wear give the biggest push toward failure.
+
+34
+00:05:03,350 --> 00:05:12,210
+I change the reading to low power and the explanation is recalculated: 64 combinations over 100 reference records, in less than a second.
+
+35
+00:05:12,970 --> 00:05:21,820
+These buttons show how a value is built. I add torque alone, then speed, and watch how the expected score changes.
+
+36
+00:05:22,570 --> 00:05:29,770
+Then the project's original plots with a guide to reading them, and why we use ExactExplainer.
+
+37
+00:05:30,520 --> 00:05:37,840
+In anomaly detection I click anywhere on the chart to place a new reading. Lines connect it to its nearest neighbours.
+
+38
+00:05:38,600 --> 00:05:49,150
+Here is the real detector beside the failure model. A strange temperature difference makes the reading unusual, yet the model predicts no failure. Two different questions.
+
+39
+00:05:49,910 --> 00:05:59,260
+This is the detection policy. I switch on each model's objection and see the record's reason and severity. Even if the detector stops, the failure alert still works.
+
+40
+00:06:00,020 --> 00:06:10,320
+The failure modes section. Each mode has its rule and its place on the chart. This is power failure, outside the two dashed lines. And this is overstrain.
+
+41
+00:06:11,080 --> 00:06:21,560
+The table shows how many of each mode we detected. The highlighted row is the weak point: 1 of 10 for tool wear, and the section explains the cause and the solution.
+
+42
+00:06:22,310 --> 00:06:29,880
+In risk assessment I move the score, and the level goes from low to medium to high, with its recommendation.
+
+43
+00:06:30,630 --> 00:06:40,220
+Now a low score, but the tool has been used for 215 minutes. The level rose to medium because of the tool-life check.
+
+44
+00:06:40,980 --> 00:06:49,510
+The backend section follows a request from the click to the response. I send a valid reading; it passes through every layer and code 200 returns.
+
+45
+00:06:50,260 --> 00:06:59,770
+If I send a torque outside the limits, the request stops at Pydantic with code 422 and never reaches the model.
+
+46
+00:07:00,520 --> 00:07:06,910
+Here are all the service's endpoints with a search, then the eight database tables and the columns of each.
+
+47
+00:07:07,660 --> 00:07:15,500
+This simulates the SHAP worker. I stop it and add two requests, and they wait. I start it, and it takes the critical one first.
+
+48
+00:07:16,250 --> 00:07:20,050
+Then real screenshots of the Streamlit application while running.
+
+49
+00:07:20,800 --> 00:07:29,630
+The file explorer covers 655 files from the repository. A coloured dot marks an important file with a full explanation.
+
+50
+00:07:30,390 --> 00:07:39,850
+I type a function name, such as decide, and the file containing it appears. I open it and find nine answers: what it is, why it exists and who uses it.
+
+51
+00:07:40,600 --> 00:07:47,740
+Below is the relationship map. I click a file in the map to move to it, and so trace the whole project.
+
+52
+00:07:48,500 --> 00:07:56,000
+This is the documentation section: the graduation report explained in Arabic chapter by chapter, with its original diagrams.
+
+53
+00:07:56,760 --> 00:08:03,800
+The requirements table links each requirement to the file that implements it. Any diagram I click enlarges to fill the screen.
+
+54
+00:08:04,560 --> 00:08:11,390
+The last tab compares the report with the code and lists the places to correct before submission.
+
+55
+00:08:12,140 --> 00:08:21,920
+The technology section explains each tool: why we chose it, where we used it and what the alternative is. Comparison tools are labelled so they are not confused with production.
+
+56
+00:08:22,680 --> 00:08:32,200
+The testing and deployment section shows the test files and the three Docker services. Then the limitations section; read it carefully before the defence.
+
+57
+00:08:32,950 --> 00:08:41,810
+Every section ends with check questions. I answer and see the correct choice and the explanation. With 60% or more, the section counts as complete.
+
+58
+00:08:42,560 --> 00:08:48,430
+Flashcards: I read the term, say its definition, then flip the card.
+
+59
+00:08:49,190 --> 00:08:57,780
+In "Explain it yourself" I write my explanation, and it checks whether I mentioned the main points. It is a keyword check, not artificial intelligence.
+
+60
+00:08:58,540 --> 00:09:08,360
+And this is the most important section before the defence: the examiner's book. On every page the examiner asks a question aloud, in Arabic and English.
+
+61
+00:09:09,110 --> 00:09:17,490
+Under the question are four options in both languages. I pick a wrong one on purpose: it turns red, and the right one turns green.
+
+62
+00:09:18,240 --> 00:09:26,020
+The facing page shows the model answer in Arabic and English, then the technical explanation and an example from the project.
+
+63
+00:09:26,780 --> 00:09:30,880
+The table of contents shows the chapters and how much of each I have mastered.
+
+64
+00:09:31,630 --> 00:09:40,440
+When you are ready, start a mock defence: ten questions, the hardest last, 90 seconds each, then a full result.
+
+65
+00:09:41,200 --> 00:09:47,090
+If you want a quick list for search and review, all the questions are in this section.
+
+66
+00:09:47,840 --> 00:09:53,220
+Then the final exam. At the end you learn which sections you need to review.
+
+67
+00:09:53,970 --> 00:10:01,010
+My advice: two sections a day with their questions. Watch the first video too; it explains the application itself.
+
+68
+00:10:01,760 --> 00:10:05,330
+Then practise the questions out loud. Good luck.
