@@ -1,130 +1,70 @@
 WEBVTT
 
-00:00:00.350 --> 00:00:05.450 line:76%
-Welcome. I will explain the machine failure project from zero, in simple words.
+00:00:01.000 --> 00:00:06.170 line:76%
+This is Salem, a factory technician. And this is his machine, cutting metal all day.
 
-00:00:05.940 --> 00:00:11.340 line:76%
-We follow one machine from start to finish, one idea at a time.
+00:00:06.720 --> 00:00:11.410 line:76%
+Suddenly it stops. The whole factory waits, and the loss grows every hour.
 
-00:00:12.430 --> 00:00:17.460 line:76%
-A factory machine cuts metal. If it stops suddenly, all work stops.
+00:00:11.960 --> 00:00:14.990 line:76%
+Salem has a simple question: how can I know before it fails?
 
-00:00:17.940 --> 00:00:22.530 line:76%
-We can wait until it breaks, but the stop is long and costly.
+00:00:16.090 --> 00:00:20.620 line:76%
+The machine cannot talk, but it gives signs, like a patient at the doctor.
 
-00:00:23.020 --> 00:00:27.750 line:76%
-We can service it on a fixed schedule, but we stop it often for nothing.
+00:00:21.170 --> 00:00:25.490 line:76%
+We measure its heat, its speed, the cutting force and the age of the tool.
 
-00:00:28.260 --> 00:00:34.800 line:76%
-The third way is to watch it and act only when danger appears. That is our project.
+00:00:26.040 --> 00:00:29.840 line:76%
+Add the product type and the air temperature. Only six readings.
 
-00:00:36.350 --> 00:00:41.070 line:76%
-A doctor measures your temperature and pressure. We take six readings from the machine.
+00:00:30.940 --> 00:00:37.780 line:76%
+Now we show the computer thousands of old records. This one stayed healthy, that one failed.
 
-00:00:41.580 --> 00:00:44.350 line:76%
-The product type, the air temperature and the cutting temperature.
+00:00:38.330 --> 00:00:43.640 line:76%
+Look at the ones that failed: a strong force and an old tool. Do you see the pattern?
 
-00:00:44.860 --> 00:00:48.560 line:76%
-Then the speed: how many turns the tool makes each minute.
+00:00:44.190 --> 00:00:48.330 line:76%
+The computer sees it too. That is what machine learning means.
 
-00:00:49.060 --> 00:00:54.970 line:76%
-And the cutting force, called torque. Like your hand turning a stiff screw.
+00:00:49.430 --> 00:00:53.690 line:76%
+How does it decide? It asks questions. Is the load on the tool high? Yes.
 
-00:00:55.460 --> 00:01:01.680 line:76%
-Last, the tool age. This tool has worked 216 minutes, so it is old.
+00:00:54.240 --> 00:00:58.620 line:76%
+Is it the product type that tolerates least? Yes. So it will fail.
 
-00:01:03.230 --> 00:01:08.300 line:76%
-We write no rules. We give the computer old examples whose endings we know.
+00:00:59.720 --> 00:01:03.510 line:76%
+But one tree can be wrong. So we ask 400 trees.
 
-00:01:08.820 --> 00:01:13.090 line:76%
-These two failed. Look: high force and an old tool.
+00:01:04.060 --> 00:01:11.510 line:76%
+About Salem's machine almost all of them said: danger. The score is 0.98 out of one.
 
-00:01:13.580 --> 00:01:15.070 line:76%
-And these two stayed healthy.
+00:01:12.610 --> 00:01:19.050 line:76%
+When should the alarm ring? Too sensitive and it annoys you, too weak and it is useless.
 
-00:01:16.150 --> 00:01:23.020 line:76%
-Your turn. The force is about 56 and the tool is 206 minutes old. Did it fail?
+00:01:19.600 --> 00:01:24.400 line:76%
+So the project chose a point in between: 0.45.
 
-00:01:28.540 --> 00:01:35.320 line:76%
-Yes, it failed. What you just did is machine learning. The model learned from thousands of records.
+00:01:24.950 --> 00:01:31.440 line:76%
+In the test it caught 56 failures out of 68, with only two false alarms.
 
-00:01:36.870 --> 00:01:42.140 line:76%
-The model thinks in yes or no questions. This is a real tree from the project.
+00:01:32.540 --> 00:01:35.370 line:76%
+The alarm rings for Salem. But why?
 
-00:01:42.660 --> 00:01:49.560 line:76%
-First question: multiply force by tool age. Is it above roughly 11 thousand?
+00:01:35.920 --> 00:01:40.660 line:76%
+The system points to the cause: the cutting force first, then the age of the tool.
 
-00:01:50.060 --> 00:01:54.870 line:76%
-For our machine it is about 13 thousand. So the answer is yes.
+00:01:41.210 --> 00:01:47.580 line:76%
+Salem fits a new tool, and the risk drops almost to zero. The factory never stopped.
 
-00:01:55.380 --> 00:02:00.340 line:76%
-Second question: is it the ordinary type that tolerates less? Yes.
+00:01:48.680 --> 00:01:54.430 line:76%
+There is also a second guard that points out an unusual reading, even when nothing is failing.
 
-00:02:00.820 --> 00:02:04.180 line:76%
-So the tree says it will fail. This is a decision tree.
+00:01:54.980 --> 00:02:01.940 line:76%
+Be careful: the system is not perfect. It missed 12 failures, and its data is not from a real factory.
 
-00:02:05.710 --> 00:02:10.580 line:76%
-One tree can be wrong, like one expert. So we ask 400 trees.
+00:02:03.040 --> 00:02:09.230 line:76%
+Remember it like this: we measure, ask 400 trees, raise the alarm, then explain why.
 
-00:02:11.060 --> 00:02:16.150 line:76%
-Each square is a tree, and red means it sees danger. Most of them do.
-
-00:02:16.660 --> 00:02:23.220 line:76%
-We average them and get 0.98 out of one. The danger is very high.
-
-00:02:23.700 --> 00:02:29.260 line:76%
-Now fit a new tool and keep all else the same. Look, the danger is gone.
-
-00:02:30.830 --> 00:02:38.510 line:76%
-When do we raise the alarm? We tried two thousand unseen records with 68 failures.
-
-00:02:39.020 --> 00:02:45.710 line:76%
-With a very low limit we catch more failures, but false alarms rise to 83.
-
-00:02:46.220 --> 00:02:52.420 line:76%
-With a very high limit false alarms vanish, but we miss 33 failures.
-
-00:02:52.940 --> 00:03:01.960 line:76%
-The project chose 0.45. We caught 56, missed 12, and raised only two false alarms.
-
-00:03:03.070 --> 00:03:09.530 line:76%
-We turn the number into traffic-light colours. Green, carry on. Yellow, take care.
-
-00:03:10.020 --> 00:03:14.530 line:76%
-Red, inspect now. But the final decision is always the technician's.
-
-00:03:16.070 --> 00:03:20.630 line:76%
-It is not enough to say it will fail. We must say why.
-
-00:03:21.140 --> 00:03:23.380 line:76%
-What raised the danger most is the cutting force.
-
-00:03:23.900 --> 00:03:25.080 line:76%
-Then the tool age.
-
-00:03:25.580 --> 00:03:32.840 line:76%
-The rest matter little. Like a restaurant bill, each item has its share. This method is called SHAP.
-
-00:03:34.390 --> 00:03:39.270 line:76%
-We also have a second guard with a different question: is this reading unusual?
-
-00:03:39.780 --> 00:03:44.780 line:76%
-This reading is unusual, yet the machine is healthy. Unusual does not mean broken.
-
-00:03:45.300 --> 00:03:52.490 line:76%
-This one failed and nobody noticed. The system is not perfect, so say that yourself in the defence.
-
-00:03:54.030 --> 00:03:59.560 line:76%
-Let us put it together. We take six readings. The model learned from old examples.
-
-00:04:00.060 --> 00:04:07.690 line:76%
-400 trees give an opinion, and if the average reaches 0.45 we raise the alarm.
-
-00:04:08.180 --> 00:04:12.100 line:76%
-Then we explain why, and a second guard catches unusual readings.
-
-00:04:13.190 --> 00:04:18.670 line:76%
-Remember: the data is synthetic, so the project needs trials on real machines.
-
-00:04:19.180 --> 00:04:24.780 line:76%
-Now open the website, try each step yourself, then explain it aloud. Good luck.
+00:02:09.780 --> 00:02:12.640 line:76%
+This is your project. Now tell the story yourself.

@@ -1,0 +1,5 @@
+/* Frames of the film: node render.js timeline.json outDir part parts */
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const [, , tl, out, part, parts] = process.argv;
+(async () => { const D = JSON.parse(fs.readFileSync(tl)), n = Math.round(D.total * 25), b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); await p.goto('file://' + path.join(__dirname, 'film.html')); await p.evaluate(() => Promise.all([400, 500, 600, 700].map(w => document.fonts.load(w + ' 40px Plex', 'اب'))));
+  await p.evaluate(t => { TL = t; }, D.lines); const c = await p.context().newCDPSession(p);
+  for (let i = Math.floor(n * part / parts); i < Math.floor(n * (+part + 1) / parts); i++) { await p.evaluate(t => frame(t), i / 25); fs.writeFileSync(path.join(out, String(i).padStart(5, '0') + '.jpg'), Buffer.from((await c.send('Page.captureScreenshot', { format: 'jpeg', quality: 92, optimizeForSpeed: true })).data, 'base64')); } await b.close(); })();
