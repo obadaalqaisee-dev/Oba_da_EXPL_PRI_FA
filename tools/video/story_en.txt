@@ -1,0 +1,43 @@
+Welcome. I will explain the machine failure project from zero, in simple words.
+We follow one machine from start to finish, one idea at a time.
+A factory machine cuts metal. If it stops suddenly, all work stops.
+We can wait until it breaks, but the stop is long and costly.
+We can service it on a fixed schedule, but we stop it often for nothing.
+The third way is to watch it and act only when danger appears. That is our project.
+A doctor measures your temperature and pressure. We take six readings from the machine.
+The product type, the air temperature and the cutting temperature.
+Then the speed: how many turns the tool makes each minute.
+And the cutting force, called torque. Like your hand turning a stiff screw.
+Last, the tool age. This tool has worked 216 minutes, so it is old.
+We write no rules. We give the computer old examples whose endings we know.
+These two failed. Look: high force and an old tool.
+And these two stayed healthy.
+Your turn. The force is about 56 and the tool is 206 minutes old. Did it fail?
+Yes, it failed. What you just did is machine learning. The model learned from thousands of records.
+The model thinks in yes or no questions. This is a real tree from the project.
+First question: multiply force by tool age. Is it above roughly 11 thousand?
+For our machine it is about 13 thousand. So the answer is yes.
+Second question: is it the ordinary type that tolerates less? Yes.
+So the tree says it will fail. This is a decision tree.
+One tree can be wrong, like one expert. So we ask 400 trees.
+Each square is a tree, and red means it sees danger. Most of them do.
+We average them and get 0.98 out of one. The danger is very high.
+Now fit a new tool and keep all else the same. Look, the danger is gone.
+When do we raise the alarm? We tried two thousand unseen records with 68 failures.
+With a very low limit we catch more failures, but false alarms rise to 83.
+With a very high limit false alarms vanish, but we miss 33 failures.
+The project chose 0.45. We caught 56, missed 12, and raised only two false alarms.
+We turn the number into traffic-light colours. Green, carry on. Yellow, take care.
+Red, inspect now. But the final decision is always the technician's.
+It is not enough to say it will fail. We must say why.
+What raised the danger most is the cutting force.
+Then the tool age.
+The rest matter little. Like a restaurant bill, each item has its share. This method is called SHAP.
+We also have a second guard with a different question: is this reading unusual?
+This reading is unusual, yet the machine is healthy. Unusual does not mean broken.
+This one failed and nobody noticed. The system is not perfect, so say that yourself in the defence.
+Let us put it together. We take six readings. The model learned from old examples.
+400 trees give an opinion, and if the average reaches 0.45 we raise the alarm.
+Then we explain why, and a second guard catches unusual readings.
+Remember: the data is synthetic, so the project needs trials on real machines.
+Now open the website, try each step yourself, then explain it aloud. Good luck.

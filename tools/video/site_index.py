@@ -6,12 +6,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INFO = [
+    ("video_0_story", "افهم المشروع من الصفر: قصة آلة واحدة",
+     "ابدأ بهذا. تسع أفكار قصيرة بكلام بسيط، من المشكلة حتى القصة كاملة.", 95),
     ("video_1_application", "شرح موقع التنبؤ بأعطال الآلات: كل صفحة وكل عملية",
      "تطبيق مشروع التخرج نفسه وهو يعمل: الفكرة ببساطة، ثم التبويبات والعمليات والنتائج.", 100),
     ("video_2_complete_project_explanation", "الفهم الشامل للمشروع: الأدوات، ولماذا، وكيف تجيب في المناقشة",
      "محاضرة كاملة من 15 فصلًا. في نهاية كل فصل سؤال مناقشة بخيارات ووقت للتفكير.", 4),
-    ("video_3_website_walkthrough", "جولة في منصة التعلّم هذه",
-     "كيف تستخدم المحاكيات وكتاب المناقش والاختبارات.", 40),
+    ("video_3_website_walkthrough", "جولة سريعة في الموقع",
+     "كيف تدرس من الموقع: الدرس، ثم الأقسام، ثم كتاب المناقش.", 30),
     ("video_1_application_en", "The prediction website: every page and every operation",
      "صوت وواجهة بالإنجليزية، وترجمة عربية أسفل الصورة.", 100),
     ("video_2_complete_project_explanation_en", "Understanding the whole project: the tools, the reasons and the defence",

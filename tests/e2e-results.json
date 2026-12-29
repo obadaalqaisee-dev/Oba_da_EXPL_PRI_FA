@@ -41,12 +41,12 @@
  },
  {
   "pass": true,
-  "check": "sliders and type change the score",
+  "check": "tab opens: data",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tab opens: data",
+  "check": "sliders and type change the score",
   "detail": ""
  },
  {
@@ -86,12 +86,12 @@
  },
  {
   "pass": true,
-  "check": "tab opens: anomaly",
+  "check": "step 4 ends in a failure",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "step 4 ends in a failure",
+  "check": "tab opens: anomaly",
   "detail": ""
  },
  {
@@ -101,7 +101,7 @@
  },
  {
   "pass": true,
-  "check": "reading journey animates",
+  "check": "step 5 real score",
   "detail": ""
  },
  {
@@ -111,7 +111,7 @@
  },
  {
   "pass": true,
-  "check": "step 5 real score",
+  "check": "reading journey animates",
   "detail": ""
  },
  {
@@ -131,12 +131,12 @@
  },
  {
   "pass": true,
-  "check": "tree click opens tree 58",
+  "check": "step 6 counts at 0.45",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "step 6 counts at 0.45",
+  "check": "tree click opens tree 58",
   "detail": ""
  },
  {
@@ -196,12 +196,12 @@
  },
  {
   "pass": true,
-  "check": "tab opens: defense",
+  "check": "lesson resumes",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "lesson resumes",
+  "check": "tab opens: defense",
   "detail": ""
  },
  {
@@ -241,11 +241,6 @@
  },
  {
   "pass": true,
-  "check": "tree path drawn",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "test at 0.45",
   "detail": "1930/2/12/56"
  },
@@ -261,12 +256,17 @@
  },
  {
   "pass": true,
+  "check": "tree path drawn",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "threshold slider changes the matrix",
   "detail": "1849/83/6/62"
  },
  {
   "pass": true,
-  "check": "metric switch",
+  "check": "engineered feature recomputed",
   "detail": ""
  },
  {
@@ -276,17 +276,7 @@
  },
  {
   "pass": true,
-  "check": "engineered feature recomputed",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "chart tooltip",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "V2 table switches",
   "detail": ""
  },
  {
@@ -301,12 +291,22 @@
  },
  {
   "pass": true,
-  "check": "beta slider",
+  "check": "metric switch",
   "detail": ""
  },
  {
   "pass": true,
   "check": "SMOTE reset",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "V2 table switches",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "beta slider",
   "detail": ""
  },
  {
@@ -361,12 +361,12 @@
  },
  {
   "pass": true,
-  "check": "k slider",
+  "check": "at the threshold is HIGH",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "at the threshold is HIGH",
+  "check": "k slider",
   "detail": ""
  },
  {
@@ -381,12 +381,12 @@
  },
  {
   "pass": true,
-  "check": "HIGH band follows the threshold",
+  "check": "validation table",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "validation table",
+  "check": "HIGH band follows the threshold",
   "detail": ""
  },
  {
@@ -406,12 +406,12 @@
  },
  {
   "pass": true,
-  "check": "typical-looking failure",
+  "check": "stale result flagged",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "stale result flagged",
+  "check": "typical-looking failure",
   "detail": ""
  },
  {
@@ -466,13 +466,13 @@
  },
  {
   "pass": true,
-  "check": "important filter",
-  "detail": "65 ملف"
+  "check": "test groups",
+  "detail": ""
  },
  {
   "pass": true,
-  "check": "test groups",
-  "detail": ""
+  "check": "important filter",
+  "detail": "65 ملف"
  },
  {
   "pass": true,
@@ -521,13 +521,13 @@
  },
  {
   "pass": true,
-  "check": "full mode opens every part",
-  "detail": ""
+  "check": "request risk / bad",
+  "detail": "HTTP 422"
  },
  {
   "pass": true,
-  "check": "request risk / bad",
-  "detail": "HTTP 422"
+  "check": "full mode opens every part",
+  "detail": ""
  },
  {
   "pass": true,
@@ -616,12 +616,12 @@
  },
  {
   "pass": true,
-  "check": "quiz home",
+  "check": "flashcard flips and counts",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "flashcard flips and counts",
+  "check": "quiz home",
   "detail": ""
  },
  {
@@ -681,17 +681,12 @@
  },
  {
   "pass": true,
-  "check": "model explanation",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "quiz data",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "next page",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "model explanation",
   "detail": ""
  },
  {
@@ -702,6 +697,11 @@
  {
   "pass": true,
   "check": "chapter opens",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz data",
   "detail": ""
  },
  {
@@ -761,17 +761,17 @@
  },
  {
   "pass": true,
-  "check": "quiz modes",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "diagram zoom",
   "detail": ""
  },
  {
   "pass": true,
   "check": "zoom closes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz modes",
   "detail": ""
  },
  {
@@ -812,6 +812,11 @@
  {
   "pass": true,
   "check": "quiz docs",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "quiz options read as normal lines",
   "detail": ""
  },
  {
@@ -881,13 +886,13 @@
  },
  {
   "pass": true,
-  "check": "answer reveals",
-  "detail": ""
+  "check": "enter opens result",
+  "detail": "#files/src/monitoring_store.py"
  },
  {
   "pass": true,
-  "check": "enter opens result",
-  "detail": "#files/src/monitoring_store.py"
+  "check": "answer reveals",
+  "detail": ""
  },
  {
   "pass": true,
@@ -946,13 +951,13 @@
  },
  {
   "pass": true,
-  "check": "five videos registered",
+  "check": "six videos registered",
   "detail": ""
  },
  {
   "pass": true,
   "check": "videos load in the browser",
-  "detail": "6.7 min, 49.5 min, 10.1 min, 5.4 min, 42.5 min"
+  "detail": "4.5 min, 6.6 min, 49.5 min, 1.2 min, 5.1 min, 42.5 min"
  },
  {
   "pass": true,
@@ -966,28 +971,33 @@
  },
  {
   "pass": true,
+  "check": "video file exists: video_0_story.mp4",
+  "detail": "7.6 MB"
+ },
+ {
+  "pass": true,
   "check": "video file exists: video_1_application.mp4",
-  "detail": "12.8 MB"
+  "detail": "13.0 MB"
  },
  {
   "pass": true,
   "check": "video file exists: video_2_complete_project_explanation.mp4",
-  "detail": "73.6 MB"
+  "detail": "77.6 MB"
  },
  {
   "pass": true,
   "check": "video file exists: video_3_website_walkthrough.mp4",
-  "detail": "27.4 MB"
+  "detail": "3.0 MB"
  },
  {
   "pass": true,
   "check": "video file exists: video_1_application_en.mp4",
-  "detail": "12.9 MB"
+  "detail": "12.4 MB"
  },
  {
   "pass": true,
   "check": "video file exists: video_2_complete_project_explanation_en.mp4",
-  "detail": "74.0 MB"
+  "detail": "78.8 MB"
  },
  {
   "pass": true,

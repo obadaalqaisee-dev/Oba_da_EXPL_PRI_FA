@@ -8,7 +8,7 @@ from common import stamp
 
 HERE = Path(__file__).resolve().parent
 SUBS = HERE.parents[1] / "videos/subtitles"
-for stem, text in (("video_1_application", "app_en.txt"), ("video_2_complete_project_explanation", "lecture_en.txt"), ("video_3_website_walkthrough", "tour_en.txt"),
+for stem, text in (("video_0_story", "story_en.txt"), ("video_1_application", "app_en.txt"), ("video_2_complete_project_explanation", "lecture_en.txt"), ("video_3_website_walkthrough", "tour_en.txt"),
                    ("video_1_application_en", "app_en.txt"), ("video_2_complete_project_explanation_en", "lecture_en.txt")):
     if sys.argv[1:] and stem.split("_")[1] + ("en" if stem.endswith("_en") else "") not in sys.argv[1:]:
         continue

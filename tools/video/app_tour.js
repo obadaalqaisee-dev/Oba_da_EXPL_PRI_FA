@@ -8,7 +8,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 const EN = process.env.VIDEO_LANG === 'en', WORDS = require('./app_words_en.json');
 const T = t => EN ? (t === 'متوسط' ? /^medium$/i : WORDS.screen[t] || t) : t;             // the same label on the English screen
 let p, F;                                                   // shell page, application frame
-const key = k => F.locator(`.st-key-${k}`);
+const key = k => F.locator(`.st-key-${k}`).first();          // a re-render can show two copies for a moment
 const btn = k => key(k).locator('button:enabled').first();
 const text = t => F.getByText(T(t), { exact: false }).locator('visible=true').first();
 const tab = i => F.locator('[role=tab]').nth(i);

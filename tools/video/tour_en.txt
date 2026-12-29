@@ -1,68 +1,13 @@
-Welcome. In this video we tour the learning platform for the machine failure prediction and risk assessment project.
-I will open the sections in front of you, press the buttons and change the values. Everything you see is the website itself, running.
-This is the home page. On the right are the machine's readings, and on the left a grid of 400 squares. Each square is a real decision tree from the project's model.
-The machine is in a normal state now. The score is close to zero and the risk is low. I will press the overload example.
-Most squares turned orange. The score is now 0.98 and the risk is high. The model runs inside the browser, and its results match the Python version.
-What happens if I lower only the torque? Watch the squares fade.
-Below you will find the problem, the actual test results, and an honest warning that the data is synthetic.
-And this button plays the reading's journey step by step, from the machine to the explanation.
-The list of sections is on the right. The circle beside each one fills when you finish it, and the bar at the top shows your progress.
-To search, press here or use the keyboard shortcut. I will search for the word threshold.
-Related files, terms and questions appear. Search covers all of the platform's content.
-Every section starts with a box called "In simple words". It has the idea in plain language, an everyday example and the most important thing to remember.
-Advanced parts are folded under a "Go deeper" heading. If you want everything open, choose "All details". We will continue the tour this way.
-Now the system architecture. This is the runtime path: who sends the request, who calculates and who stores.
-I click the detection policy. Blue feeds this component and yellow depends on it. Below: what it is, why we need it, what it receives and what it produces.
-Now the nicest question: what if we removed it? I switch this on and choose the database, and everything that comes after it fades.
-There is also the training path, from the data file to the final test. Any file name here opens its explanation directly.
-The data section begins with the fourteen columns and the role of each. Green is an input and red is excluded.
-Then the distribution of every feature. This is torque: failures in orange at both ends. I can choose another feature, such as power.
-This is the preprocessing lab. As I move a reading, the engineered features change, then the standardised values exactly as they reach the model.
-Then an interactive explanation of SMOTE. Each press creates a new failure between two real ones. The section makes clear that the final model does not use it.
-And an exercise on data leakage. Giving the model the failure type column: leakage or not? I answer and get the explanation at once.
-The models section shows the deployed model alone first, with its real parameters, so it is not confused with the experimental ones.
-Here we enter a real tree. I change the tree number and see the questions the reading passed through, down to the last leaf.
-Then a comparison of 13 models. Ranked by accuracy they all look excellent. With Average Precision the real difference appears.
-And a card for each algorithm: how it works, how it learns, its strengths and weaknesses, and its role in our project.
-We reach the most important section: the threshold simulator. We are on validation data, and the threshold is 0.45.
-I lower the threshold to 0.05. Look at the confusion matrix: we detect more failures, but false alarms jump.
-And the opposite at 0.90. No false alarms, but more failures escape us. Every threshold has a price.
-I return to 0.45. If I press the missed failures cell, its records appear. Most are of one type: tool wear.
-I can also switch to the test data. A message immediately warns that this is for understanding only, not for choosing a threshold.
-Below we change the value of beta and see how the best threshold moves when we give failure detection more importance.
-The SHAP section answers why. This explains an overload reading: we start from the reference average, then torque and tool wear give the biggest push toward failure.
-I change the reading to low power and the explanation is recalculated: 64 combinations over 100 reference records, in less than a second.
-These buttons show how a value is built. I add torque alone, then speed, and watch how the expected score changes.
-Then the project's original plots with a guide to reading them, and why we use ExactExplainer.
-In anomaly detection I click anywhere on the chart to place a new reading. Lines connect it to its nearest neighbours.
-Here is the real detector beside the failure model. A strange temperature difference makes the reading unusual, yet the model predicts no failure. Two different questions.
-This is the detection policy. I switch on each model's objection and see the record's reason and severity. Even if the detector stops, the failure alert still works.
-The failure modes section. Each mode has its rule and its place on the chart. This is power failure, outside the two dashed lines. And this is overstrain.
-The table shows how many of each mode we detected. The highlighted row is the weak point: 1 of 10 for tool wear, and the section explains the cause and the solution.
-In risk assessment I move the score, and the level goes from low to medium to high, with its recommendation.
-Now a low score, but the tool has been used for 215 minutes. The level rose to medium because of the tool-life check.
-The backend section follows a request from the click to the response. I send a valid reading; it passes through every layer and code 200 returns.
-If I send a torque outside the limits, the request stops at Pydantic with code 422 and never reaches the model.
-Here are all the service's endpoints with a search, then the eight database tables and the columns of each.
-This simulates the SHAP worker. I stop it and add two requests, and they wait. I start it, and it takes the critical one first.
-Then real screenshots of the Streamlit application while running.
-The file explorer covers 655 files from the repository. A coloured dot marks an important file with a full explanation.
-I type a function name, such as decide, and the file containing it appears. I open it and find nine answers: what it is, why it exists and who uses it.
-Below is the relationship map. I click a file in the map to move to it, and so trace the whole project.
-This is the documentation section: the graduation report explained in Arabic chapter by chapter, with its original diagrams.
-The requirements table links each requirement to the file that implements it. Any diagram I click enlarges to fill the screen.
-The last tab compares the report with the code and lists the places to correct before submission.
-The technology section explains each tool: why we chose it, where we used it and what the alternative is. Comparison tools are labelled so they are not confused with production.
-The testing and deployment section shows the test files and the three Docker services. Then the limitations section; read it carefully before the defence.
-Every section ends with check questions. I answer and see the correct choice and the explanation. With 60% or more, the section counts as complete.
-Flashcards: I read the term, say its definition, then flip the card.
-In "Explain it yourself" I write my explanation, and it checks whether I mentioned the main points. It is a keyword check, not artificial intelligence.
-And this is the most important section before the defence: the examiner's book. On every page the examiner asks a question aloud, in Arabic and English.
-Under the question are four options in both languages. I pick a wrong one on purpose: it turns red, and the right one turns green.
-The facing page shows the model answer in Arabic and English, then the technical explanation and an example from the project.
-The table of contents shows the chapters and how much of each I have mastered.
-When you are ready, start a mock defence: ten questions, the hardest last, 90 seconds each, then a full result.
-If you want a quick list for search and review, all the questions are in this section.
-Then the final exam. At the end you learn which sections you need to review.
-My advice: two sections a day with their questions. Watch the first video too; it explains the application itself.
-Then practise the questions out loud. Good luck.
+Welcome. This is a quick tour of the redesigned website.
+It opens on a nine-step lesson: one idea per screen, and something to try with your hand.
+Press Next to move on. Here you press any number on the machine to learn what it means.
+In the learning step you do the guessing: did the machine fail or not?
+In the forest step, this button fits a new tool, and the danger disappears in front of you.
+The last step gives you the whole story and a short text to say aloud in your defence.
+When you want details, open All sections and choose a topic.
+Every section starts with a yellow box: the idea, an everyday example, and the one thing to remember.
+Then one topic per screen, with a line on top telling you what to do. Here we move the threshold.
+Advanced topics sit on an optional screen of their own. You can skip them.
+At the end, short questions check your understanding.
+Before the defence, open the examiner's book: 80 questions. Choose an answer, then read the explanation.
+Start now with step one, and take your time. Good luck.

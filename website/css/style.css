@@ -200,3 +200,4 @@ body.lessoning{--side:0px}body.lessoning #side{width:290px;transform:translateX(
 .ptabs{display:flex;gap:6px;margin:10px 0 26px}.ptabs button{flex:1;min-width:0;border:0;background:none;padding:14px 0;cursor:pointer}.ptabs i{display:block;height:7px;border-radius:4px;background:#d5d9df}.ptabs .past i{background:#9db0e8}.ptabs [aria-current] i{background:var(--accent)}.ptabs button:hover i{background:var(--ink2)}
 .full .ptabs,.full .pnav{display:none}.pnav .btn{max-width:46%}
 @media(max-width:640px){.nx{display:none}}.nx{margin-inline-start:-8px}
+.quiz .opt{display:block;background:#fff}.quiz .opt.right{background:#dff5e6}.quiz .opt.wrong{background:#fde4e2}.quiz .opt:disabled{opacity:1}

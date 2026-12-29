@@ -6,7 +6,7 @@ if (EN) document.documentElement.classList.add('ltr');
 function deckShow(i, k, all) {
   const s = SLIDES[i], fresh = $('#slide').dataset.i !== String(i);
   if (fresh) { $('#slide').dataset.i = i; $('#slide').innerHTML = `<section class="${s.t ? '' : 'cover'}">${s.t ? `<h2>${mi(s.t)}</h2>` : ''}<div class="body">${s.h}</div></section>`; $('#ch').textContent = `${s.c + 1}. ${CH[s.c]}`; $('#no').textContent = `${i + 1} / ${SLIDES.length}`; $('#bar').style.width = (i + 1) / SLIDES.length * 100 + '%'; if (EN && !s.q) swap($('#slide')); if (EN) swap($('#ch')); }
-  $$('[data-s]', $('#slide')).forEach(e => { const n = +e.dataset.s, on = all || n <= k; if (!on) { e.classList.add('off'); e.classList.remove('in'); } else if (e.classList.contains('off') || fresh) { e.classList.remove('off'); if (n === k || fresh) { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); } } });
+  $$('[data-s]', $('#slide')).forEach(e => { const n = +e.dataset.s, on = (all || n <= k) && !(e.dataset.e && (all || +e.dataset.e < k)); if (!on) { e.classList.add('off'); e.classList.remove('in'); } else if (e.classList.contains('off') || fresh) { e.classList.remove('off'); if (n === k || fresh) { e.classList.remove('in'); void e.offsetWidth; e.classList.add('in'); } } });
   $('#slide').classList.toggle('shown', !!all || k > 0);
   const ca = esc(s.n[k].replace(/\s+([.،])/g, '$1')), ce = esc(s.en ? s.en[k] : CAP_EN[s.n[k]] || '');
   $('#cap').innerHTML = all ? '' : EN ? `<p dir="ltr" lang="en">${ce}</p><p class="e" dir="rtl" lang="ar">${ca}</p>` : `<p>${ca}</p><p class="e" dir="ltr" lang="en">${ce}</p>`; I = i; K = k;

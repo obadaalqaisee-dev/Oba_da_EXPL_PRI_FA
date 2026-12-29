@@ -1,160 +1,160 @@
 WEBVTT
 
-00:00:00.150 --> 00:00:08.190 line:76%
+00:00:00.150 --> 00:00:08.330 line:76%
 Welcome. This video explains our project from scratch: machine failure prediction and risk assessment.
 
-00:00:08.740 --> 00:00:16.720 line:76%
+00:00:08.880 --> 00:00:17.010 line:76%
 Picture a factory whose machines run all day. If one fails suddenly, production stops and money is lost.
 
-00:00:17.270 --> 00:00:26.170 line:76%
+00:00:17.550 --> 00:00:26.690 line:76%
 Our idea is simple: read the machine's condition now, predict the failure early, and let a technician inspect it in time.
 
-00:00:26.720 --> 00:00:33.410 line:76%
+00:00:27.240 --> 00:00:33.860 line:76%
 It is like a doctor who measures your temperature and blood pressure, then says you are fine or need a check-up.
 
-00:00:33.960 --> 00:00:43.900 line:76%
+00:00:34.410 --> 00:00:44.450 line:76%
 The system needs only six readings: product type, air temperature, process temperature, rotational speed, torque and tool wear.
 
-00:00:44.450 --> 00:00:51.180 line:76%
+00:00:45.000 --> 00:00:51.820 line:76%
 Torque is the turning force. Tool wear is how many minutes the tool has been in use.
 
-00:00:51.730 --> 00:01:03.140 line:76%
+00:00:52.370 --> 00:01:03.740 line:76%
 Where did it learn? From a dataset called AI4I 2020: 10,000 records, of which only 339 are failures.
 
-00:01:03.690 --> 00:01:09.450 line:76%
+00:01:04.290 --> 00:01:09.970 line:76%
 To be clear: this is synthetic research data, not data from a real factory.
 
-00:01:10.000 --> 00:01:16.360 line:76%
+00:01:10.520 --> 00:01:16.650 line:76%
 The system works in five steps. First, the readings reach the server, built with FastAPI.
 
-00:01:16.910 --> 00:01:24.880 line:76%
+00:01:17.200 --> 00:01:25.380 line:76%
 Then the Random Forest model checks them: 400 decision trees, each gives an opinion, and we take the average.
 
-00:01:25.430 --> 00:01:33.050 line:76%
+00:01:25.930 --> 00:01:33.810 line:76%
 The result is a number between zero and one. At 0.45 or more, we predict a failure.
 
-00:01:33.600 --> 00:01:44.790 line:76%
+00:01:34.360 --> 00:01:45.400 line:76%
 The same number sets the risk: below 0.10 is low, up to 0.45 is medium, and above that is high.
 
-00:01:45.340 --> 00:01:51.500 line:76%
+00:01:45.950 --> 00:01:52.040 line:76%
 Finally, SHAP explains why: which reading raised the score and which lowered it.
 
-00:01:52.050 --> 00:01:59.920 line:76%
+00:01:52.590 --> 00:02:00.510 line:76%
 Now let us open the application itself. This interface is built with Streamlit and works in Arabic and English.
 
-00:02:00.470 --> 00:02:10.260 line:76%
+00:02:01.060 --> 00:02:11.030 line:76%
 At the top are six pages: overview, machine prediction, live monitoring, anomalies, statistics and about.
 
-00:02:10.810 --> 00:02:17.930 line:76%
+00:02:11.580 --> 00:02:18.650 line:76%
 We start with the prediction page. You enter the six readings yourself. Nothing is saved, so experiment freely.
 
-00:02:18.480 --> 00:02:25.690 line:76%
+00:02:19.200 --> 00:02:26.540 line:76%
 This machine is in a normal state: torque is 40 and the tool has worked 100 minutes. We press predict.
 
-00:02:26.240 --> 00:02:33.510 line:76%
+00:02:27.090 --> 00:02:34.270 line:76%
 The result: no failure, low risk. All readings are within the range the model was trained on.
 
-00:02:34.060 --> 00:02:41.310 line:76%
+00:02:34.820 --> 00:02:42.240 line:76%
 Now a heavy load: torque is 60 and the tool is old, with 230 minutes of work.
 
-00:02:41.860 --> 00:02:49.590 line:76%
+00:02:42.790 --> 00:02:50.640 line:76%
 Look at the difference. The score is 0.95, the model predicts failure and the risk is high.
 
-00:02:50.140 --> 00:02:56.540 line:76%
+00:02:51.190 --> 00:02:57.640 line:76%
 The system writes clear advice: prioritise inspecting the machine and plan to replace the tool.
 
-00:02:57.090 --> 00:03:04.240 line:76%
+00:02:58.190 --> 00:03:05.370 line:76%
 Below is a second, independent check called anomaly detection. It asks a different question: is this reading strange?
 
-00:03:04.790 --> 00:03:12.990 line:76%
+00:03:05.920 --> 00:03:14.040 line:76%
 It uses the Local Outlier Factor algorithm, which compares the reading with its 35 nearest healthy readings.
 
-00:03:13.540 --> 00:03:20.110 line:76%
+00:03:14.580 --> 00:03:21.090 line:76%
 Note: a strange reading does not always mean a failure, so we show the two results separately.
 
-00:03:20.660 --> 00:03:26.730 line:76%
+00:03:21.640 --> 00:03:27.640 line:76%
 Now the key question: why did the model predict a failure? We press the explain button.
 
-00:03:27.280 --> 00:03:34.990 line:76%
+00:03:28.190 --> 00:03:35.900 line:76%
 Red pushes toward failure, blue pushes away. The first cause is torque, then tool wear.
 
-00:03:35.540 --> 00:03:41.440 line:76%
+00:03:36.450 --> 00:03:42.330 line:76%
 Remember: SHAP explains the model's decision. It does not prove the physical cause inside the machine.
 
-00:03:41.990 --> 00:03:48.020 line:76%
+00:03:42.880 --> 00:03:48.840 line:76%
 At the bottom is a maintenance review with concrete steps, and you can download the result as a PDF report.
 
-00:03:48.570 --> 00:03:54.440 line:76%
+00:03:49.390 --> 00:03:55.420 line:76%
 Let us try something: lower the torque to 40 and leave the old tool as it is.
 
-00:03:54.990 --> 00:04:00.880 line:76%
+00:03:55.970 --> 00:04:01.740 line:76%
 The failure prediction is gone, but the risk stays medium because the tool has passed 200 minutes.
 
-00:04:01.430 --> 00:04:07.810 line:76%
+00:04:02.290 --> 00:04:08.610 line:76%
 This is a safety rule we added, because the model alone is weak at predicting tool wear failures.
 
-00:04:08.350 --> 00:04:15.800 line:76%
+00:04:09.160 --> 00:04:16.480 line:76%
 In a factory nobody types numbers. They arrive from sensors. This is the live monitoring page.
 
-00:04:16.350 --> 00:04:20.490 line:76%
+00:04:17.030 --> 00:04:21.190 line:76%
 We have no physical sensor, so we run a simulator of five machines.
 
-00:04:21.040 --> 00:04:26.720 line:76%
+00:04:21.740 --> 00:04:27.390 line:76%
 Readings now arrive every few seconds, and the system checks each one as it arrives.
 
-00:04:29.600 --> 00:04:35.150 line:76%
+00:04:27.950 --> 00:04:33.450 line:76%
 These charts show temperature, speed, torque and wear, with one line per machine.
 
-00:04:35.700 --> 00:04:39.220 line:76%
+00:04:34.000 --> 00:04:37.450 line:76%
 Now we generate an unusual reading to see how the system reacts.
 
-00:04:39.770 --> 00:04:44.950 line:76%
+00:04:38.000 --> 00:04:43.090 line:76%
 An alert appears at once at the top of the page, and the case is stored in the database.
 
-00:04:46.180 --> 00:04:50.120 line:76%
+00:04:43.640 --> 00:04:47.730 line:76%
 We press view case, which takes us to the anomalies page.
 
-00:04:50.670 --> 00:04:57.060 line:76%
+00:04:48.280 --> 00:04:54.820 line:76%
 Here are the details: which machine, when, its readings, and whether the model predicted a failure.
 
-00:04:57.610 --> 00:05:04.450 line:76%
+00:04:55.370 --> 00:05:02.340 line:76%
 We request the SHAP explanation. A separate background program computes it, so new readings are never delayed.
 
-00:05:05.000 --> 00:05:11.130 line:76%
+00:05:02.890 --> 00:05:09.060 line:76%
 The explanation is here. We now know why it is strange and what drove the prediction, each on its own.
 
-00:05:11.680 --> 00:05:17.540 line:76%
+00:05:09.610 --> 00:05:15.740 line:76%
 When a technician has reviewed it, they press acknowledge, so everyone knows it is being handled.
 
-00:05:23.070 --> 00:05:29.600 line:76%
+00:05:16.290 --> 00:05:22.770 line:76%
 The statistics page summarises every case: how many, how many are critical, and how the risk is distributed.
 
-00:05:33.790 --> 00:05:39.290 line:76%
+00:05:23.320 --> 00:05:28.970 line:76%
 The overview page summarises every machine and alert in one place.
 
-00:05:39.830 --> 00:05:48.660 line:76%
+00:05:29.520 --> 00:05:38.330 line:76%
 Finally, the about page holds the system architecture, the models, the test results and their limits. Review it before the defence.
 
-00:05:49.720 --> 00:05:55.940 line:76%
+00:05:38.880 --> 00:05:44.980 line:76%
 We tested the model on 2,000 records it had never seen, containing 68 failures.
 
-00:05:56.490 --> 00:06:02.250 line:76%
+00:05:45.530 --> 00:05:51.200 line:76%
 It caught 56 failures, missed 12, and raised only two false alarms.
 
-00:06:02.800 --> 00:06:10.020 line:76%
+00:05:51.750 --> 00:05:58.790 line:76%
 Its clear weakness is tool wear failures: it caught one in ten, because the moment they fail is nearly random.
 
-00:06:10.580 --> 00:06:16.620 line:76%
+00:05:59.340 --> 00:06:05.390 line:76%
 A summary of the tools: Python for the code, scikit-learn for the model and SHAP for explanations.
 
-00:06:17.170 --> 00:06:24.700 line:76%
+00:06:05.950 --> 00:06:13.870 line:76%
 FastAPI for the server, Streamlit for the interface, SQLite for storage and Docker to run it all.
 
-00:06:25.250 --> 00:06:31.820 line:76%
+00:06:14.420 --> 00:06:20.900 line:76%
 In one sentence: six readings go in; a prediction, a risk level, a reason and advice come out.
 
-00:06:32.370 --> 00:06:39.580 line:76%
+00:06:21.450 --> 00:06:28.770 line:76%
 The system helps the technician and does not replace them. Before factory use it needs real data.
 
-00:06:40.130 --> 00:06:43.870 line:76%
+00:06:29.320 --> 00:06:33.130 line:76%
 Thank you. You can now explain the project in your own words.
