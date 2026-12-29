@@ -9,7 +9,7 @@ const [, , durFile, out, from = 0, to = 1e9] = process.argv, SITE = process.env.
   fs.mkdirSync(out, { recursive: true });
   const cdp = await p.context().newCDPSession(p), frames = [], marks = [];
   cdp.on('Page.screencastFrame', f => { const n = path.join(out, `${from}_${String(frames.length).padStart(6, '0')}.jpg`); frames.push([f.metadata.timestamp, path.basename(n)]); fs.writeFile(n, Buffer.from(f.data, 'base64'), () => { }); cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => { }); });
-  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 2 });
+  await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 90, maxWidth: 1920, maxHeight: 1080, everyNthFrame: 1 });
   for (let i = +from; i < Math.min(dur.length, +to); i++) { const t = Date.now() / 1000; const over = await p.evaluate(([i, ms]) => play(i, ms), [i, dur[i] * 1000]).catch(e => { errs.push(`step ${i}: ${e.message.split('\n')[0]}`); return 0; }); marks.push([i, t, Date.now() / 1000]); if (over > 400) console.log(`step ${i} ran ${over} ms longer than its narration`); }
   await cdp.send('Page.stopScreencast'); await p.waitForTimeout(500);
   fs.writeFileSync(path.join(out, `part_${from}.json`), JSON.stringify({ frames, marks })); console.log(`steps ${from}-${to}: ${frames.length} frames`, errs.length ? errs : 'no errors'); await b.close();

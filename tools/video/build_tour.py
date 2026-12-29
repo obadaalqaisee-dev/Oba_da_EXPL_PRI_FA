@@ -26,7 +26,7 @@ for part in sorted(frames_dir.glob("part_*.json"), key=lambda p: int(p.stem.spli
         wav, rate = sf.read(Path(audio) / f"{key(steps[i]['say'])}.wav", dtype="float32")
         start = offset + a - t0 + 0.15
         clips.append((start, wav))
-        cues.append((start, start + len(wav) / rate, steps[i]["say"], steps[i]["chapter"]))
+        cues.append((start, start + len(wav) / rate, steps[i].get("ar", steps[i]["say"]), steps[i]["chapter"]))
     offset += t1 - t0
 lines.append(lines[-2])
 track = np.zeros(round(offset * rate) + rate, dtype="float32")

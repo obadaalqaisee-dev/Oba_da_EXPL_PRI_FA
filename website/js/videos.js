@@ -2,7 +2,7 @@
 const VIDEOS = window.D_VIDEOS || [];
 SEC('videos', {
   t: 'الفيديوهات', g: 'شاهد',
-  lead: 'فيديوهات بالعربية، مرتبة كما تُشاهَد. ابدأ بالأول. الترجمة العربية وتحتها الإنجليزية مكتوبتان أسفل الصورة. الصوت مولّد آليًا.',
+  lead: 'بالعربية، ثم النسخ الإنجليزية مع ترجمة عربية. النص باللغتين مكتوب أسفل الصورة. الصوت مولّد آليًا.',
   html: '<div id="z-l"></div>',
   mount(r) {
     const clock = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
@@ -11,8 +11,9 @@ SEC('videos', {
       <p class="small" data-err hidden>تعذّر تحميل الفيديو. تأكد أن مجلد <code>videos</code> موجود بجانب مجلد <code>website</code>.</p>
       <details><summary>الفصول (${v.chapters.length})</summary><div class="links">${v.chapters.map(c => `<button class="ar" data-v="${i}" data-s="${c[0]}"><span class="mono">${c[1]}</span> ${c[2]}</button>`).join('')}</div></details>
       <details><summary>النص الكامل بالعربية والإنجليزية</summary><div><input type="search" data-q="${i}" placeholder="ابحث في الكلام / Search" aria-label="ابحث في نص الفيديو" style="width:100%;max-width:420px"><div class="script" id="z-${i}"></div></div></details></section>`;
-    $('#z-l', r).innerHTML = VIDEOS.length ? VIDEOS.map(card).join('') : '<p>لم تُضف ملفات الفيديو إلى هذه النسخة.</p>';
+    $('#z-l', r).innerHTML = VIDEOS.length ? `<div class="row"><button class="btn" data-go="ar">بالعربية</button><button class="btn" data-go="en">بالإنجليزية مع ترجمة عربية</button></div>` + ['ar', 'en'].map(l => `<h2 id="z-${l}">${l === 'ar' ? 'بالعربية' : 'بالإنجليزية مع ترجمة عربية'}</h2>` + VIDEOS.map((v, i) => v.lang === l ? card(v, i) : '').join('')).join('') : '<p>لم تُضف ملفات الفيديو إلى هذه النسخة.</p>';
     const vs = $$('video', r);
+    $$('[data-go]', r).forEach(b => b.onclick = () => $('#z-' + b.dataset.go, r).scrollIntoView({ block: 'start' }));
     const jump = root => $$('[data-s]', root).forEach(b => {
       b.onclick = () => { const v = vs[b.dataset.v]; v.currentTime = +b.dataset.s; v.play().catch(() => { }); v.scrollIntoView({ block: 'center' }); };
     });

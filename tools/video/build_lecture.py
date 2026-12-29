@@ -31,7 +31,7 @@ def main(seg_file, frames, audio, out):
         a = round(lead * rate)
         buf[a:a + len(wav)] = wav
         track.append(buf)
-        cues.append((t + lead, t + lead + len(wav) / rate, s["say"], s["chapter"]))
+        cues.append((t + lead, t + lead + len(wav) / rate, s.get("ar", s["say"]), s["chapter"]))
         t += dur
     lines.append(lines[-2])
     lst, wavf = Path(out).with_suffix(".ffconcat"), Path(out).with_suffix(".wav")

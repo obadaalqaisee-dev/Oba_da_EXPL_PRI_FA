@@ -44,3 +44,5 @@ svg .in{animation-name:fade}tr.in{animation-name:fade}@keyframes fade{from{opaci
 
 .qz h3{font-size:46px!important;margin:0 0 8px!important;line-height:1.5}.qz .qe{font-size:28px;color:#9fc9c3;margin:0 0 26px;text-align:right}.qo{display:grid;grid-template-columns:1fr 1fr;gap:20px}.qo>div{display:grid;grid-template-columns:44px 1fr;gap:14px;border:2px solid var(--line);border-radius:14px;padding:20px 26px;background:var(--panel);font-size:31px;line-height:1.5}.qo b{color:var(--accent)}.qo small{display:block;font-size:22px;color:var(--ink2);text-align:right}.qz .qt{margin:26px 0 0;font-size:28px;color:#fbb315;text-align:center}
 .shown .qo .right{border-color:#3fae6a;background:#12301f}.shown .qo>div:not(.right){opacity:.42}.shown .qt{visibility:hidden}
+
+.ltr #stage{direction:ltr}.ltr footer#cap{font-size:25px;line-height:1.3}.ltr footer#cap .e{font-size:28px;line-height:1.36;color:#ffe9b0}.ltr #slide th,.ltr #slide td{text-align:left}.ltr .nums b,.ltr .qz .qe,.ltr .qo small{text-align:left}.ltr .qo small,.ltr .qz .qe{direction:rtl;text-align:left}

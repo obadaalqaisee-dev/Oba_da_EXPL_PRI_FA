@@ -1,4 +1,5 @@
 /* Lecture slides, chapters 1-7. SL(title, html, [sentences]); data-s="k" appears with sentence k (0-based). */
+const EN = new URLSearchParams(location.search).get('lang') === 'en';
 const CH = [], SLIDES = []; let _c = -1;
 const CHAP = t => { CH.push(t); _c++; };
 const SL = (t, h, n) => SLIDES.push({ c: _c, t, h, n });
@@ -13,7 +14,7 @@ const P = '../website/assets/plots/', SH = '../website/assets/shots/';
 const RC = (a, n) => SL('خلاصة الفصل ببساطة', `<div class="rc">${a.map((x, i) => `<div data-s="${i}"><b>${i + 1}</b><p>${mi(x)}</p></div>`).join('')}</div>`, n);
 /* Examiner question: read it, think during the pause, then see the right option. Same questions as the book. */
 const QZ = d => { const o = [[1, 0, 2, 3], [2, 1, 0, 3], [3, 1, 2, 0], [0, 2, 1, 3]][_c % 4], c = CHOICES[d], a = DEFENSE[d], e = DEFENSE_EN[d];
-  SL('سؤال المناقشة', `<div class="qz"><h3>${mi(a[1])}</h3><p class="qe" dir="ltr" lang="en">${esc(e[0])}</p><div class="qo">${o.map((k, j) => `<div class="${k ? '' : 'right'}"><b>${'أبجد'[j]}</b><span>${esc(c[k][0])}<small dir="ltr" lang="en">${esc(c[k][1])}</small></span></div>`).join('')}</div><p class="qt">أوقف الفيديو أو فكّر خمس ثوانٍ، ثم قل جوابك بصوت عالٍ</p></div>`,
+  SL(EN ? 'Defence question' : 'سؤال المناقشة', EN ? `<div class="qz"><h3>${esc(e[0])}</h3><p class="qe" dir="rtl" lang="ar">${mi(a[1])}</p><div class="qo">${o.map((k, j) => `<div class="${k ? '' : 'right'}"><b>${'ABCD'[j]}</b><span>${esc(c[k][1])}<small dir="rtl" lang="ar">${esc(c[k][0])}</small></span></div>`).join('')}</div><p class="qt">Pause the video or think for five seconds, then say your answer aloud</p></div>` : `<div class="qz"><h3>${mi(a[1])}</h3><p class="qe" dir="ltr" lang="en">${esc(e[0])}</p><div class="qo">${o.map((k, j) => `<div class="${k ? '' : 'right'}"><b>${'أبجد'[j]}</b><span>${esc(c[k][0])}<small dir="ltr" lang="en">${esc(c[k][1])}</small></span></div>`).join('')}</div><p class="qt">أوقف الفيديو أو فكّر خمس ثوانٍ، ثم قل جوابك بصوت عالٍ</p></div>`,
     [`سؤال المناقشة. ${a[1].replace(/[`*]/g, '')}`, `الجواب. ${a[2].replace(/[`*]/g, '')}`]);
   Object.assign(SLIDES[SLIDES.length - 1], { q: 1, en: [`Defence question. ${e[0]}`, `The answer. ${e[1]}`] }); };
 const code = s => `<pre>${esc(s)}</pre>`;
