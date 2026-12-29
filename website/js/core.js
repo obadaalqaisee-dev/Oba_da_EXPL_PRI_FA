@@ -44,7 +44,7 @@ function hbars(rows, o = {}) {
   const W = o.w || 640, lh = o.rowH || 30, lab = o.label || 190, max = o.max || Math.max(...rows.map(r => Math.abs(r.value))) || 1, min = o.signed ? -max : 0;
   const X = v => lab + (v - min) / (max - min) * (W - lab - 74);
   return `<div class="chart"><svg viewBox="0 0 ${W} ${rows.length * lh + 6}" role="img" aria-label="${esc(o.aria || 'مخطط أعمدة')}">` +
-    (o.signed ? `<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${rows.length * lh}" stroke="#5b6f75"/>` : '') +
+    (o.signed ? `<line x1="${X(0)}" x2="${X(0)}" y1="0" y2="${rows.length * lh}" stroke="#7d879b"/>` : '') +
     rows.map((r, i) => {
       const y = i * lh + 5, h = lh - 12, a = X(Math.min(0, r.value)), b = X(Math.max(0, r.value)), t = o.f ? o.f(r.value) : fmt(r.value);
       return `<text x="${lab - 10}" y="${y + h / 2 + 5}" text-anchor="end" direction="${/[\u0600-\u06ff]/.test(r.label) ? 'rtl' : 'ltr'}" ${/[\u0600-\u06ff]/.test(r.label) ? 'style="text-anchor:start"' : ''} class="${r.on ? 'v' : ''}">${esc(r.label)}</text>` +
@@ -64,7 +64,7 @@ function lines(host, series, o = {}) {
     series.map(s => `<polyline fill="none" stroke="${s.color}" stroke-width="2" ${s.dash ? `stroke-dasharray="${s.dash}"` : ''} points="${s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`).join('') +
     (o.mark != null ? `<line x1="${X(o.mark)}" x2="${X(o.mark)}" y1="${T}" y2="${H - B}" stroke="var(--ink)" stroke-width="1.5"/>` : '') +
     (o.dot ? `<circle cx="${X(o.dot[0])}" cy="${Y(o.dot[1])}" r="6.5" fill="var(--ink)" stroke="var(--panel)" stroke-width="2"/>` : '') +
-    `<line class="ch" y1="${T}" y2="${H - B}" stroke="#7b9197" stroke-dasharray="3 3" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - B - T}" fill="transparent"/></svg></div>`;
+    `<line class="ch" y1="${T}" y2="${H - B}" stroke="#7d879b" stroke-dasharray="3 3" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - B - T}" fill="transparent"/></svg></div>`;
   const svg = $('svg', host), ch = $('.ch', host), hit = $$('rect', host).pop();
   hit.addEventListener('pointermove', e => {
     const r = svg.getBoundingClientRect(), v = x0 + ((e.clientX - r.left) / r.width * W - L) / (W - L - R) * (x1 - x0), P = series[0].pts;

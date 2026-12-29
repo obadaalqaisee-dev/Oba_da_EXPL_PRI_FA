@@ -5,9 +5,9 @@ const R = window.D_RESULTS, DS = window.D_DATASET, SC = window.D_SCORES, T0 = SC
 const PRESETS = { 'تشغيل طبيعي': ['M', 298.1, 308.6, 1551, 42.8, 0], 'حمل زائد (OSF)': ['L', 298.4, 308.2, 1282, 60.7, 216], 'تبديد حرارة ضعيف (HDF)': ['L', 302.5, 310.7, 1330, 50, 100], 'قدرة منخفضة (PWF)': ['M', 298.2, 308.5, 2678, 10.7, 86] };
 const presetBar = () => `<div class="row">${Object.keys(PRESETS).map(k => `<button class="btn" data-preset="${k}">${k}</button>`).join('')}</div>`;
 const bindPresets = (r, S) => $$('[data-preset]', r).forEach(b => b.onclick = () => S.set(PRESETS[b.dataset.preset]));
-const voteColor = v => v < .02 ? '#22323a' : v < .2 ? '#3b4a45' : v < .5 ? '#7d5a35' : v < .8 ? '#b85a2e' : '#e4652b';
+const voteColor = v => v < .02 ? '#dfe4ea' : v < .2 ? '#f3dfae' : v < .5 ? '#ffc45c' : v < .8 ? '#f58a3a' : '#d9401c';
 
-SEC('home', { t: 'نظرة عامة', g: 'ابدأ هنا', h1: 'هل ستتعطل هذه الآلة؟ 400 شجرة قرار تجيب الآن',
+SEC('home', { t: 'نظرة عامة', g: 'ابدأ هنا', h1: 'نظرة عامة على المشروع',
   lead: 'هذه المنصة تعلّمك مشروعك: **Machine Failure Prediction and Risk Assessment System Using Machine Learning**. حرّك القراءات في الأسفل. النموذج الذي يجيبك هو نموذج المشروع نفسه، نُقل إلى المتصفح وتطابقت نتائجه مع نسخة Python.',
   html: `<div class="split"><div class="panel"><div id="h-in"></div></div><div class="panel"><div class="row" style="margin-top:0;justify-content:space-between"><div><span class="muted small">درجة النموذج (غير معايَرة)</span><span class="num" id="h-s"></span></div><div><span class="muted small">التنبؤ عند العتبة 0.45</span><div id="h-p" style="font-weight:700;font-size:1.2rem"></div></div><div><span class="muted small">مستوى الخطر</span><div id="h-r"></div></div></div>
   <div class="forest" id="h-f" aria-label="رأي كل شجرة من 400"></div><p class="small muted" id="h-c"></p></div></div>${presetBar()}
@@ -34,7 +34,7 @@ SEC('home', { t: 'نظرة عامة', g: 'ابدأ هنا', h1: 'هل ستتعط
       const v = ML.treeValues(x), s = v.reduce((a, b) => a + b) / 400, k = ML.risk(s, T0, x[5]);
       cells.forEach((c, i) => { c.style.background = voteColor(v[i]); c.dataset.tip = `شجرة ${i + 1}: احتمال عطل ${pct(v[i])}`; });
       $('#h-s', r).textContent = fmt(s, 4); $('#h-p', r).textContent = s >= T0 ? 'عطل متوقع' : 'لا عطل متوقع'; $('#h-r', r).innerHTML = `<span class="lv ${k.level}">${k.level}</span>`;
-      $('#h-c', r).textContent = `كل مربع شجرة. اللون البرتقالي يعني أن الشجرة تميل إلى العطل. عدد الأشجار التي تعطي 0.5 أو أكثر: ${v.filter(q => q >= .5).length} من 400، والدرجة هي متوسط احتمالات كل الأشجار.` + (k.raised ? ' رُفع الخطر إلى MEDIUM بسبب فحص عمر الأداة (200 دقيقة أو أكثر).' : '');
+      $('#h-c', r).textContent = `كل مربع شجرة. اللون الأحمر يعني أن الشجرة تميل إلى العطل. عدد الأشجار التي تعطي 0.5 أو أكثر: ${v.filter(q => q >= .5).length} من 400، والدرجة هي متوسط احتمالات كل الأشجار.` + (k.raised ? ' رُفع الخطر إلى MEDIUM بسبب فحص عمر الأداة (200 دقيقة أو أكثر).' : '');
     };
     cells.forEach(c => c.onclick = () => { sessionTree = +c.dataset.i; location.hash = 'models/tree'; });
     const S = readings($('#h-in', r), x, upd); upd(x); bindPresets(r, S);
@@ -61,7 +61,7 @@ SEC('architecture', { t: 'معمارية النظام', g: 'التعلّم', lea
       const A = ARCH[view], N = Object.fromEntries(A.nodes.map(n => [n.id, n])), up = A.edges.filter(e => e[1] === sel).map(e => e[0]), dn = A.edges.filter(e => e[0] === sel).map(e => e[1]);
       const all = new Set(); if (dead) { const q = [sel]; while (q.length) { const c = q.pop(); A.edges.forEach(e => { if (e[0] === c && !all.has(e[1])) { all.add(e[1]); q.push(e[1]); } }); } all.delete(sel); }
       g.classList.toggle('dim', !dead);
-      g.innerHTML = `<svg viewBox="0 0 1000 430" role="group" aria-label="${A.title}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6c848b"/></marker></defs>` +
+      g.innerHTML = `<svg viewBox="0 0 1000 430" role="group" aria-label="${A.title}"><defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#7d879b"/></marker></defs>` +
         A.edges.map(([a, b]) => { const p = N[a], q = N[b]; let x1, y1, x2, y2, d;
           if (Math.abs(p.x - q.x) < 40) { const down = q.y > p.y; x1 = p.x + w / 2; x2 = q.x + w / 2; y1 = p.y + (down ? h : 0); y2 = q.y + (down ? 0 : h); d = `M${x1} ${y1}L${x2} ${y2}`; }
           else { const rt = q.x > p.x; x1 = p.x + (rt ? w : 0); x2 = q.x + (rt ? 0 : w); y1 = p.y + h / 2; y2 = q.y + h / 2; const m = (x1 + x2) / 2; d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`; }
@@ -110,7 +110,7 @@ SEC('data', { t: 'البيانات والمعالجة', g: 'التعلّم', lea
     const NOTE = { 'Torque [Nm]': 'الأعطال تتجمع عند العزم العالي جدًا والمنخفض جدًا. لذلك لا يكفي حد واحد، وLogistic Regression وحدها ضعيفة هنا.', 'Rotational speed [rpm]': 'كثير من الأعطال عند السرعات المنخفضة، لأنها تقترن بعزم عالٍ.', 'Tool wear [min]': 'ترتفع نسبة الأعطال بعد 200 دقيقة تقريبًا.', TempDiff: 'أعطال HDF تحتاج فرق حرارة أقل من 8.6 كلفن مع سرعة أقل من 1380.', Power: 'أعطال القدرة خارج النطاق 3500 إلى 9000 واط، وتظهر بوضوح على الطرفين.', WearTorque: 'أعطال الإجهاد OSF تظهر فوق 11,000 تقريبًا للنوع L.' };
     const hd = () => { const c = sel.value, s = DS.stats[c]; $('#d-h', r).innerHTML = histo(DS.hist[c]); $('#d-ht', r).textContent = `المتوسط ${nice(s.mean)}، الانحراف المعياري ${nice(s.std)}، المدى من ${nice(s.min)} إلى ${nice(s.max)}. كل فئة مقيسة كنسبة من نفسها. ${NOTE[c] || ''}`; };
     sel.value = 'Torque [Nm]'; sel.onchange = hd; hd();
-    $('#d-w', r).innerHTML = Array.from({ length: 1000 }, (_, i) => `<span style="aspect-ratio:1;border-radius:1px;background:${(i * 379) % 1000 < 34 ? 'var(--s2)' : '#29506f'}"></span>`).join('');
+    $('#d-w', r).innerHTML = Array.from({ length: 1000 }, (_, i) => `<span style="aspect-ratio:1;border-radius:1px;background:${(i * 379) % 1000 < 34 ? 'var(--s2)' : '#9db9ee'}"></span>`).join('');
     const sp = DS.splits; $('#d-sp', r).innerHTML = tbl([{ t: 'الجزء', k: 0 }, { t: 'السجلات', k: 1, n: 1, f: v => fmt(v, 0) }, { t: 'الأعطال', k: 2, n: 1 }, { t: 'النسبة', k: 3, n: 1 }, { t: 'لماذا نستعمله؟', k: 4 }], [['التدريب 65%', sp.train.records, sp.train.failures, pct(sp.train.failures / sp.train.records, 2), 'تعلّم النموذج، والتحقق المتقاطع، وعتبة LOF'], ['التحقق 15%', sp.validation.records, sp.validation.failures, pct(sp.validation.failures / sp.validation.records, 2), 'مقارنة المرشحين النهائيين واختيار العتبة 0.45'], ['الاختبار 20%', sp.test.records, sp.test.failures, pct(sp.test.failures / sp.test.records, 2), 'الحكم النهائي فقط، ولا يُتخذ عليه أي قرار']]);
     const x = PRESETS['حمل زائد (OSF)'].slice(), F = ML.F;
     const upd = x => { const e = ML.engineer(x), z = ML.transform(x);
@@ -144,7 +144,7 @@ const MODELS = [
   { n: 'TabNet', k: 'TabNet Neural Network', role: 'شبكة للبيانات الجدولية', how: 'تختار بآلية انتباه مجموعة خصائص في كل خطوة.', learn: 'تدريب عميق مع أقنعة متفرقة.', pro: 'فيها قابلية تفسير مدمجة.', con: 'أثقل وتحتاج بيانات أكبر.', fit: 'Recall جيد وPrecision ضعيف: 40 إنذارًا كاذبًا.', diff: 'تعلم عميق مصمم للجداول.' },
   { n: 'HistGradientBoosting + SMOTE', k: null, role: 'نموذج الإنتاج السابق', how: 'Boosting بالـ Histogram من scikit-learn بعد موازنة SMOTE.', learn: 'تتابعي مثل LightGBM.', pro: 'كان خيارًا معقولًا، وما زال محفوظًا للرجوع إليه.', con: 'AP على التحقق 0.787 مقابل 0.889، وSMOTE ولّد أنواعًا كسرية.', fit: 'استُبدل، وهو في `models/legacy/` بعتبة 0.30.', diff: 'الوحيد من نماذج الإنتاج الذي استعمل SMOTE.' }];
 SEC('models', { t: 'نماذج التعلم الآلي', g: 'التعلّم', lead: 'جرّب المشروع عائلات كثيرة، لكن **نموذجًا واحدًا فقط يعمل في النظام**. لا تخلط بين ما قورن وما نُشر.',
-  html: `<div class="panel" style="border-color:#3f6d67"><h3>النموذج المنشور: Random Forest (tuned) + Engineered Features</h3><div class="split"><div>${md(`اختير لأنه صاحب أفضل **Average Precision** في التحقق المتقاطع (0.910) وعلى بيانات التحقق (0.889)، وأصغر فجوة بين التدريب والتحقق (0.074).
+  html: `<div class="panel" style="border-color:#9db0e8"><h3>النموذج المنشور: Random Forest (tuned) + Engineered Features</h3><div class="split"><div>${md(`اختير لأنه صاحب أفضل **Average Precision** في التحقق المتقاطع (0.910) وعلى بيانات التحقق (0.889)، وأصغر فجوة بين التدريب والتحقق (0.074).
 
 ضُبط بواسطة Optuna (خوارزمية TPE، 40 محاولة)، والمحاولة 33 هي الأفضل. البحث نفسه اختار عدم استعمال أي موازنة.`)}<div class="links"><button data-file="src/model_config.py">src/model_config.py</button><button data-file="src/model_training.py">src/model_training.py</button></div></div><div id="m-hp"></div></div></div>
   <h2 id="m-tree">ادخل إلى شجرة حقيقية</h2><p>اختر رقم شجرة وتابع الأسئلة التي تمر بها القراءة. الحدود حُوّلت إلى وحداتها الأصلية.</p>

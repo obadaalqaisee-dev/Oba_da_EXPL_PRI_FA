@@ -1,6 +1,16 @@
 [
  {
   "pass": true,
+  "check": "site opens on the guided lesson",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "step 1 compares the three ways",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "normal preset is LOW",
   "detail": ""
  },
@@ -26,8 +36,8 @@
  },
  {
   "pass": true,
-  "check": "histogram for every feature",
-  "detail": "8/8"
+  "check": "step 2 readings on the drawing",
+  "detail": ""
  },
  {
   "pass": true,
@@ -41,22 +51,17 @@
  },
  {
   "pass": true,
-  "check": "engineered feature recomputed",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "SMOTE generates points",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "tab opens: models",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "SMOTE reset",
+  "check": "step 3 uses one real failure and one healthy record",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "step 3 guesses are marked",
   "detail": ""
  },
  {
@@ -66,22 +71,17 @@
  },
  {
   "pass": true,
-  "check": "every component explains itself (run)",
-  "detail": "11/11"
- },
- {
-  "pass": true,
-  "check": "leakage exercise",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "tab opens: shap",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "reading journey animates",
+  "check": "step 4 shows the real path of tree 5",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "step 4 wrong answer gives a hint",
   "detail": ""
  },
  {
@@ -91,13 +91,18 @@
  },
  {
   "pass": true,
+  "check": "step 4 ends in a failure",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "tab opens: modes",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "every component explains itself (train)",
-  "detail": "11/11"
+  "check": "reading journey animates",
+  "detail": ""
  },
  {
   "pass": true,
@@ -106,12 +111,12 @@
  },
  {
   "pass": true,
-  "check": "tree click opens tree 58",
+  "check": "step 5 real score",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "removal mode dims dependents",
+  "check": "step 5 new tool is safe",
   "detail": ""
  },
  {
@@ -121,17 +126,17 @@
  },
  {
   "pass": true,
-  "check": "relationship chips navigate",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "tab opens: testing",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "file chip opens explorer",
+  "check": "tree click opens tree 58",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "step 6 counts at 0.45",
   "detail": ""
  },
  {
@@ -151,6 +156,11 @@
  },
  {
   "pass": true,
+  "check": "step 7 torque leads",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "tab opens: docs",
   "detail": ""
  },
@@ -166,6 +176,11 @@
  },
  {
   "pass": true,
+  "check": "step 8 four real cases",
+  "detail": "نعم نعم تعطلت|لا نعم بقيت سليمة|نعم لا تعطلت|لا لا تعطلت"
+ },
+ {
+  "pass": true,
   "check": "tab opens: glossary",
   "detail": ""
  },
@@ -176,7 +191,17 @@
  },
  {
   "pass": true,
+  "check": "step 9 summary",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "tab opens: defense",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "lesson resumes",
   "detail": ""
  },
  {
@@ -201,6 +226,16 @@
  },
  {
   "pass": true,
+  "check": "every section shows one topic at a time",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "every topic opens with a plain sentence",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "validation at 0.45",
   "detail": "1449/0/10/41"
  },
@@ -221,8 +256,8 @@
  },
  {
   "pass": true,
-  "check": "click places a point",
-  "detail": ""
+  "check": "histogram for every feature",
+  "detail": "8/8"
  },
  {
   "pass": true,
@@ -231,17 +266,7 @@
  },
  {
   "pass": true,
-  "check": "k slider",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "metric switch",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "V2 table switches",
   "detail": ""
  },
  {
@@ -251,8 +276,8 @@
  },
  {
   "pass": true,
-  "check": "additivity shown: base + sum = score",
-  "detail": "0.981283 = 0.981283"
+  "check": "engineered feature recomputed",
+  "detail": ""
  },
  {
   "pass": true,
@@ -261,7 +286,7 @@
  },
  {
   "pass": true,
-  "check": "real LOF flags odd temperature gap only",
+  "check": "V2 table switches",
   "detail": ""
  },
  {
@@ -271,7 +296,7 @@
  },
  {
   "pass": true,
-  "check": "stale result flagged",
+  "check": "SMOTE generates points",
   "detail": ""
  },
  {
@@ -281,13 +306,113 @@
  },
  {
   "pass": true,
+  "check": "SMOTE reset",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "every component explains itself (run)",
+  "detail": "11/11"
+ },
+ {
+  "pass": true,
+  "check": "leakage exercise",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "all algorithm cards",
+  "detail": "10/10"
+ },
+ {
+  "pass": true,
+  "check": "every component explains itself (train)",
+  "detail": "11/11"
+ },
+ {
+  "pass": true,
+  "check": "removal mode dims dependents",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "relationship chips navigate",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "file chip opens explorer",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "0.05 is LOW",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "click places a point",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "tool-life check raises to MEDIUM",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "k slider",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "at the threshold is HIGH",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "five failure modes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "test table: TWF 1 of 10",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "HIGH band follows the threshold",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "validation table",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "band chart toggles",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "real LOF flags odd temperature gap only",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "additivity shown: base + sum = score",
+  "detail": "0.981283 = 0.981283"
+ },
+ {
+  "pass": true,
   "check": "typical-looking failure",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "recomputed exactly",
-  "detail": "0.546708 = 0.546708"
+  "check": "stale result flagged",
+  "detail": ""
  },
  {
   "pass": true,
@@ -301,8 +426,8 @@
  },
  {
   "pass": true,
-  "check": "all algorithm cards",
-  "detail": "10/10"
+  "check": "recomputed exactly",
+  "detail": "0.546708 = 0.546708"
  },
  {
   "pass": true,
@@ -321,13 +446,28 @@
  },
  {
   "pass": true,
-  "check": "0.05 is LOW",
+  "check": "all tracked files listed",
+  "detail": "655 ملف"
+ },
+ {
+  "pass": true,
+  "check": "search by function opens file",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "tool-life check raises to MEDIUM",
+  "check": "nine answers",
   "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "empty state",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "important filter",
+  "detail": "65 ملف"
  },
  {
   "pass": true,
@@ -336,7 +476,12 @@
  },
  {
   "pass": true,
-  "check": "at the threshold is HIGH",
+  "check": "dependency graph navigates",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "every file has an explanation",
   "detail": ""
  },
  {
@@ -346,27 +491,7 @@
  },
  {
   "pass": true,
-  "check": "HIGH band follows the threshold",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "band chart toggles",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "five failure modes",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "test table: TWF 1 of 10",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "validation table",
+  "check": "deep link",
   "detail": ""
  },
  {
@@ -386,8 +511,28 @@
  },
  {
   "pass": true,
+  "check": "simple summary in all 15 sections",
+  "detail": "15"
+ },
+ {
+  "pass": true,
+  "check": "advanced parts collapsed by default",
+  "detail": "16 parts"
+ },
+ {
+  "pass": true,
+  "check": "full mode opens every part",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "request risk / bad",
   "detail": "HTTP 422"
+ },
+ {
+  "pass": true,
+  "check": "chosen mode is remembered",
+  "detail": ""
  },
  {
   "pass": true,
@@ -461,11 +606,6 @@
  },
  {
   "pass": true,
-  "check": "all tracked files listed",
-  "detail": "655 ملف"
- },
- {
-  "pass": true,
   "check": "book opens on a question",
   "detail": ""
  },
@@ -476,157 +616,7 @@
  },
  {
   "pass": true,
-  "check": "search by function opens file",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "nine answers",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "empty state",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "important filter",
-  "detail": "65 ملف"
- },
- {
-  "pass": true,
-  "check": "dependency graph navigates",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "every file has an explanation",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "deep link",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "all 320 voice clips play",
-  "detail": "320/320"
- },
- {
-  "pass": true,
-  "check": "question voice button toggles",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "answer opens in both languages",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "five documentation chapters",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "13 report diagrams load",
-  "detail": "13 "
- },
- {
-  "pass": true,
-  "check": "self-check scores",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "next page",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "docs deep link",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "table of contents",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "chapter opens",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "English-only book",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "diagram zoom",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "zoom closes",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "simple summary in all 15 sections",
-  "detail": "15"
- },
- {
-  "pass": true,
-  "check": "advanced parts collapsed by default",
-  "detail": "16 parts"
- },
- {
-  "pass": true,
-  "check": "full mode opens every part",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "chosen mode is remembered",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "requirement links to its file",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "mock defense of 10 ends with a report",
-  "detail": "42%"
- },
- {
-  "pass": true,
-  "check": "search finds files",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "quiz home",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "50+ defense questions",
-  "detail": "80"
- },
- {
-  "pass": true,
-  "check": "every question is translated",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "question search",
   "detail": ""
  },
  {
@@ -636,32 +626,17 @@
  },
  {
   "pass": true,
-  "check": "enter opens result",
-  "detail": "#files/src/monitoring_store.py"
- },
- {
-  "pass": true,
   "check": "cards reset",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "English only",
-  "detail": ""
+  "check": "all 320 voice clips play",
+  "detail": "320/320"
  },
  {
   "pass": true,
-  "check": "search finds sections",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "escape closes",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "answer reveals",
+  "check": "glossary filter",
   "detail": ""
  },
  {
@@ -671,32 +646,27 @@
  },
  {
   "pass": true,
-  "check": "self-rating saved",
+  "check": "question voice button toggles",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "glossary filter",
+  "check": "four bilingual options",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "review filter",
+  "check": "right option is accepted",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "hard filter",
-  "detail": "26"
- },
- {
-  "pass": true,
-  "check": "topic filter",
+  "check": "answer opens in both languages",
   "detail": ""
  },
  {
   "pass": true,
-  "check": "random question",
+  "check": "80 questions each have 4 distinct options in 2 languages",
   "detail": ""
  },
  {
@@ -721,12 +691,52 @@
  },
  {
   "pass": true,
+  "check": "next page",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "table of contents",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "chapter opens",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "quiz models",
   "detail": ""
  },
  {
   "pass": true,
+  "check": "all 80 pages answer correctly",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "right answer changes place",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "five documentation chapters",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "13 report diagrams load",
+  "detail": "13 "
+ },
+ {
+  "pass": true,
   "check": "quiz evaluation",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "docs deep link",
   "detail": ""
  },
  {
@@ -741,17 +751,7 @@
  },
  {
   "pass": true,
-  "check": "final exam scored",
-  "detail": ""
- },
- {
-  "pass": true,
   "check": "quiz shap",
-  "detail": ""
- },
- {
-  "pass": true,
-  "check": "weak section suggested",
   "detail": ""
  },
  {
@@ -762,6 +762,16 @@
  {
   "pass": true,
   "check": "quiz modes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "diagram zoom",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "zoom closes",
   "detail": ""
  },
  {
@@ -782,6 +792,11 @@
  {
   "pass": true,
   "check": "quiz tech",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "requirement links to its file",
   "detail": ""
  },
  {
@@ -831,6 +846,96 @@
  },
  {
   "pass": true,
+  "check": "mock score is right",
+  "detail": "70%"
+ },
+ {
+  "pass": true,
+  "check": "mock defense of 10 ends with a report",
+  "detail": "70%"
+ },
+ {
+  "pass": true,
+  "check": "search finds files",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "50+ defense questions",
+  "detail": "80"
+ },
+ {
+  "pass": true,
+  "check": "every question is translated",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "question search",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "English only",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "answer reveals",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "enter opens result",
+  "detail": "#files/src/monitoring_store.py"
+ },
+ {
+  "pass": true,
+  "check": "search finds sections",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "escape closes",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "self-rating saved",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "review filter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "hard filter",
+  "detail": "26"
+ },
+ {
+  "pass": true,
+  "check": "topic filter",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "random question",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "final exam scored",
+  "detail": ""
+ },
+ {
+  "pass": true,
+  "check": "weak section suggested",
+  "detail": ""
+ },
+ {
+  "pass": true,
   "check": "no horizontal overflow at 390px",
   "detail": ""
  },
@@ -841,13 +946,13 @@
  },
  {
   "pass": true,
-  "check": "two videos registered",
+  "check": "five videos registered",
   "detail": ""
  },
  {
   "pass": true,
   "check": "videos load in the browser",
-  "detail": "11.0 min, 49.6 min"
+  "detail": "6.7 min, 49.5 min, 10.1 min, 5.4 min, 42.5 min"
  },
  {
   "pass": true,
@@ -857,17 +962,32 @@
  {
   "pass": true,
   "check": "transcript search",
-  "detail": "4"
+  "detail": "5"
  },
  {
   "pass": true,
-  "check": "video file exists: video_1_website_walkthrough.mp4",
-  "detail": "29.1 MB"
+  "check": "video file exists: video_1_application.mp4",
+  "detail": "12.8 MB"
  },
  {
   "pass": true,
   "check": "video file exists: video_2_complete_project_explanation.mp4",
-  "detail": "70.2 MB"
+  "detail": "73.6 MB"
+ },
+ {
+  "pass": true,
+  "check": "video file exists: video_3_website_walkthrough.mp4",
+  "detail": "27.4 MB"
+ },
+ {
+  "pass": true,
+  "check": "video file exists: video_1_application_en.mp4",
+  "detail": "12.9 MB"
+ },
+ {
+  "pass": true,
+  "check": "video file exists: video_2_complete_project_explanation_en.mp4",
+  "detail": "74.0 MB"
  },
  {
   "pass": true,
