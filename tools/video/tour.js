@@ -95,15 +95,16 @@ const STEPS = [
  ['وفي قسم اشرحها بنفسك أكتب شرحي، فيفحص هل ذكرت النقاط الأساسية. وهو فحص كلمات مفتاحية، لا ذكاء اصطناعي.', async () => { await nav('explain'); await type('#x-a', 'الآلات تتعطل فجأة، والنظام يقرأ العزم ويتوقع الخطر'); await clk('#x-c'); }]]),
 ...C('كتاب المناقش', [
  ['وهذا أهم قسم قبل يوم المناقشة: كتاب المناقش. في كل صفحة يطرح المناقش سؤالًا بصوته، بالعربية والإنجليزية.', async () => { await nav('book'); await zz(700); await hov('.ask h2'); await zz(1200); await hov('.ask .listen'); }],
- ['أجيب بصوت عالٍ أولًا، ثم أفتح الصفحة المقابلة، فيظهر الجواب النموذجي باللغتين.', async () => { await zz(1200); await clk('#b-open'); await see('.book', 0, 90); await hov('.model'); }],
- ['وأعلّم النقاط التي ذكرتها، فأعرف كم غطيت من الجواب. وإذا سألني المناقش اشرح أكثر، أجد الشرح التقني ومثالًا من مشروعي.', async () => { await clk('[data-t]', 0); await clk('[data-t]', 1); await zz(900); await clk('#b-ans summary'); }],
+ ['وتحت السؤال أربعة خيارات باللغتين. أختار جوابًا خاطئًا عمدًا، فيظهر بالأحمر، ويظهر الصحيح بالأخضر.', async () => { await zz(900); await clk('.opt[data-o="2"]'); await zz(600); await hov('.opt.yes'); }],
+ ['وفي الصفحة المقابلة الجواب النموذجي بالعربية والإنجليزية، ثم الشرح التقني ومثال من المشروع.', async () => { await see('.book', 0, 90); await hov('.model'); await zz(900); await clk('#b-ans summary'); }],
  ['وفهرس الكتاب يعرض الفصول، وما أتقنته من كل فصل.', async () => { await see('main h1'); await clk('#b-toc'); await zz(300); await see('.toc', 0, 100); }],
  ['وعندما تستعد، ابدأ مناقشة تجريبية: عشرة أسئلة، آخرها الأصعب، ولكل سؤال 90 ثانية، ثم نتيجة كاملة.', async () => { await see('main h1'); await clk('#b-mock'); await zz(900); await hov('#b-time'); }],
  ['وإذا أردت قائمة سريعة للبحث والمراجعة، فالأسئلة كلها في هذا القسم.', async () => { await nav('defense'); await type('#v-q', 'SMOTE'); }],
  ['وبعدها الاختبار الشامل. في نهايته تعرف الأقسام التي عليك مراجعتها.', async () => { await nav('exam'); await clk('#q-x .opt', 0); await zz(500); await see('#q-x .q', 2, 150); }]]),
 ...C('الختام', [
- ['نصيحتي: قسمان كل يوم، مع أسئلتهما. ثم شاهدوا المحاضرة الكاملة في الفيديو الثاني.', async () => { await nav('home'); await see('#h-links', 0, 300); }],
+ ['نصيحتي: قسمان كل يوم، مع أسئلتهما. وشاهدوا الفيديو الأول، ففيه شرح التطبيق نفسه.', async () => { await nav('home'); await see('#h-links', 0, 300); }],
  ['ثم تدربوا على الأسئلة بصوت عالٍ. بالتوفيق.', async () => { const t = document.getElementById('ti'); await zz(500); t.innerHTML = '<h1>بالتوفيق في المناقشة</h1><p>الصوت مولّد آليًا بنموذج Supertonic 3</p>'; t.classList.remove('off'); }]])];
 document.getElementById('ti').innerHTML = '<h1>شرح النظام التفاعلي لمشروع<br>التنبؤ بأعطال الآلات وتقييم المخاطر</h1><p>جولة كاملة داخل المنصة</p>';
+let EN = []; fetch('tour_en.txt').then(r => r.text()).then(t => { EN = t.trim().split('\n'); });
 const says = () => STEPS.map(s => s.say);
-async function play(i, ms) { const s = STEPS[i], t = performance.now(); document.getElementById('cp').innerHTML = `<p>${s.say.replace(/\s+([.،])/g, '$1')}</p>`; document.getElementById('cn').textContent = s.c; await s.run(); const left = ms - (performance.now() - t); if (left > 0) await zz(left); return Math.round(-left); }
+async function play(i, ms) { const s = STEPS[i], t = performance.now(); document.getElementById('cp').innerHTML = `<p>${s.say.replace(/\s+([.،])/g, '$1')}</p><p class="e" lang="en">${EN[i]}</p>`; document.getElementById('cn').textContent = s.c; await s.run(); const left = ms - (performance.now() - t); if (left > 0) await zz(left); return Math.round(-left); }

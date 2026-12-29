@@ -1,4 +1,4 @@
-/* Record video 1 in real time: node record_tour.js durations.json outDir from to
+/* Record video 3 in real time: node record_tour.js durations.json outDir from to
    durations.json: [seconds per step]. Needs the repository served on SITE (default http://localhost:8123). */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const [, , durFile, out, from = 0, to = 1e9] = process.argv, SITE = process.env.SITE || 'http://localhost:8123';

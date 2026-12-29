@@ -25,6 +25,8 @@ This is the difference between a notebook experiment and a system that runs cont
 Before we start, three facts must be stated clearly. First, the data is synthetic: researchers generated it with rules that imitate a real machine.
 Second, this is an academic prototype that supports a decision; it does not make it in place of a person.
 Third, we have not proven its performance on machines in a factory. Saying this to the committee is a strength, not a weakness.
+Defence question. How is this more than a model trained in a notebook?
+The answer. The model is one part of a system: an API, a dashboard, a database, explanations, integrity checks and more than a thousand test cases. For example, if the model file changes without a new threshold, the API refuses to predict (HTTP 503).
 We use a well-known dataset called AI4I 2020 from the UC Irvine repository. It has ten thousand records.
 Each record has 14 columns.
 Among all the records there are only 339 failures.
@@ -45,6 +47,8 @@ Each orange square represents about ten failures among thousands of healthy reco
 To sum up the chapter simply: we have ten thousand records, and failures are rare among them.
 We feed in only six readings and block the columns that reveal the answer.
 And because failures are rare, we do not judge the model by overall accuracy.
+Defence question. Why did you exclude TWF, HDF and the other mode columns?
+The answer. They reveal the answer: they are only known after the failure happens. Using them would be target leakage. We use them only after prediction, to analyse performance.
 Before any model, we audit the data.
 Then we split it into three parts.
 Then we add derived features with physical meaning.
@@ -87,6 +91,8 @@ So how did we deal with rare failures? Through the decision threshold, which we 
 Simply put: training is the book we study, validation is practice questions, and the test is the real exam.
 We helped the model with three ready-made features, and it clearly improved.
 And we did not create fake failures for the final model.
+Defence question. Does your final model use SMOTE?
+The answer. No. The deployed model uses no resampling and no class weights. The hyperparameter search itself chose no treatment; rarity is handled by the F2-selected threshold.
 The project began by comparing 13 configurations on validation data with raw features. The chart ranks them by Average Precision.
 At the bottom is the lazy model at 0.034, which is simply the failure rate. That is our zero line.
 At the top are boosting models and the random forest, around 0.8. This is the starting point, not the end.
@@ -117,6 +123,8 @@ Third, it is simple to run. It needs no extra libraries and is smaller than a me
 Simply put: instead of asking one expert, we asked 400 and took their average opinion.
 And we compared this approach with others under the same conditions.
 It was the best at ranking rare failures.
+Defence question. CatBoost had a higher ROC-AUC. Why not choose it?
+The answer. Our selection metric was Average Precision, which focuses on the rare class. CatBoost scored 0.986 against 0.978 in ROC-AUC, but 0.868 against 0.889 in Average Precision.
 All metrics come from four numbers. These are the actual numbers from the final test.
 Real failures we detected: 56.
 Failures we missed: 12. These are the most expensive mistakes.
@@ -152,6 +160,8 @@ The second is 0.345, from a different research protocol on training data. It is 
 Simply put: of 68 failures we detected 56.
 And of 58 alarms, 56 were correct.
 The threshold is like a smoke alarm's sensitivity. Too high, and it rings for tea steam; too low, and it stays silent in a fire. We chose 0.45 as the best balance.
+Defence question. Why F2 and not F1?
+The answer. A missed failure costs more than an extra inspection, and F2 gives recall more weight. The threshold was chosen by the highest F2 on validation data.
 Imagine the technician facing a screen that says: high risk. The first question will be: what should I check?
 Explanation builds trust, because people believe what they understand.
 It directs inspection to the most important reading.
@@ -182,6 +192,8 @@ And the effect is on the model's score, which is not formally calibrated as a pr
 Simply put: SHAP is like a restaurant bill. It gives you not only the total, but every item and its price.
 One item raises the risk, another lowers it, and the total equals the score.
 In most cases the largest item is torque.
+Defence question. Did you use TreeExplainer?
+The answer. Not in the deployed system. We use ExactExplainer on the whole pipeline: six inputs give only 64 coalitions, so exact values are feasible. TreeExplainer appears only in research experiments.
 The system has two models. The first learned from labelled failures and asks: have I seen a reading like this during a failure?
 The second saw no failures in training. It learned what healthy readings look like and asks: is this reading strange?
 The answers can differ. A reading may be strange while the machine is fine, and a failure may come with readings that look normal.
@@ -205,6 +217,8 @@ In the old version the detector was a gate, so the failure model ran only on wha
 Simply put: the anomaly detector is like a guard who knows everyone in the neighbourhood.
 He notices a stranger, but a stranger is not necessarily a thief.
 He works beside the failure model, and if either objects we record the case.
+Defence question. How does anomaly detection differ from failure prediction?
+The answer. Prediction asks whether a reading resembles past failures; anomaly detection asks whether it differs from normal ones. An unusual reading is not necessarily a failure.
 The word failure hides five causes. The first is heat dissipation: a small temperature difference together with slow rotation.
 The second is power failure: power outside the allowed range.
 The third is overstrain: a worn tool under high torque, with a limit that depends on the product type.
@@ -233,6 +247,8 @@ Telling the technician that this is a heat dissipation failure is not implemente
 Simply put: we detect the failures that follow a clear rule.
 Tool wear is like an old light bulb. You know it will burn out, but not on which day.
 So we do not wait for the model; we inspect every tool past 200 minutes.
+Defence question. Why does the model fail on TWF?
+The answer. The moment of tool failure is random between about 200 and 240 minutes, and no reading reveals it. This is a limit of the information, not of the algorithm.
 Risk assessment translates the score into working language. Below 0.10 is low risk, and we keep monitoring.
 Between 0.10 and the threshold is medium risk. We do not predict a failure, but it is an early warning worth checking.
 From 0.45 upward is high risk, and the machine gets inspection priority.
@@ -253,6 +269,8 @@ But we stay cautious: the data is synthetic, and real machines may behave differ
 Simply put: risk levels are like a traffic light. Green means carry on.
 Yellow means pay attention and check.
 Red means the model predicts a failure, so start with this machine.
+Defence question. Does a score of 0.7 mean a 70% probability?
+The answer. We do not claim that. The score is uncalibrated. A later study found it close to calibrated on AI4I, but that is synthetic data.
 Let us look at the running system. On the left are those who send requests: the sensor simulator and the Streamlit dashboard.
 Every request passes through one point: FastAPI.
 The service runs both models, then risk assessment, then the detection policy.
@@ -309,6 +327,8 @@ And there is no encryption or limit on the number of requests. So it belongs onl
 Simply put: the system is like a bank. The user stands at the counter, which is the dashboard.
 The clerk behind the counter is the API, who checks and carries out the request.
 The records are in the vault, and only the clerk enters it.
+Defence question. Why did you separate FastAPI from Streamlit?
+The answer. To keep all logic in one place that any client can use. The dashboard only sends HTTP requests; it never loads the model or opens the database.
 The repository has 655 files, but you need to understand about twenty. The heart is the src folder.
 Around it are api for the service and ui for the dashboard.
 And models and data for the ready-made files.
@@ -333,6 +353,8 @@ The request reaches a file in the routes folder.
 That calls the prediction engine.
 The engine calls risk assessment, and the answer returns the same way.
 If the professor asks where something happens, follow this path and you will find the file.
+Defence question. What happens if you retrain and forget the threshold?
+The answer. The system refuses to predict (HTTP 503) until a new threshold is selected, because the stored SHA-256 no longer matches the model file. This is a fail-safe design.
 Python is the language of the whole project. So the code that computes features in training is the same code in the service.
 Pandas for tables and NumPy for calculation.
 scikit-learn provides the model, the detector, preprocessing and metrics in one style.
@@ -351,6 +373,8 @@ It takes the computed results and writes a five-section explanation.
 Note: it does not predict. Prediction comes from the random forest alone.
 The system checks its reply and rejects it if it reverses the direction of an explanation.
 If it is unavailable, guidance written by fixed rules appears instead. The system is complete without it.
+Defence question. Why SQLite and not PostgreSQL?
+The answer. We have one server and a small team, and SQLite needs no administration. PostgreSQL becomes worthwhile with several servers or many simultaneous writers.
 We ran the test suite while preparing this lecture. 1,022 passed, four were skipped because comparison libraries are not installed here, and nothing failed.
 It includes unit tests that check a single function.
 Integration tests that check several layers together.
@@ -368,6 +392,8 @@ The second is the worker, which shares the database folder with the first.
 The third is the dashboard. The other two start only after the API reports that it is healthy.
 This command builds the image and runs all three on a local server. The repository has no cloud deployment, so do not say it is published on the internet.
 To run it without Docker, use four commands in four windows: the service, the worker, the dashboard, then the simulator. Try them before the day of the defence, not that morning.
+Defence question. How do you deploy the system?
+The answer. With Docker Compose: one image runs three services, the API, the SHAP worker and the dashboard, on a local server. There is no cloud deployment in the repository.
 Now the limitations. The first and most important is that the data is synthetic.
 Second, failures are few, so the numbers have a margin.
 Third, tool wear failure cannot be predicted from these readings.
@@ -382,6 +408,8 @@ Then showing the failure type to the technician.
 Then validation on real machine data, the condition for any practical use.
 Then time-based features that see the trend, not just the moment.
 Then full security if the system leaves the internal network.
+Defence question. Could a factory use this tomorrow?
+The answer. No. It is an academic decision-support prototype. It would first need real data, validation and security hardening.
 Let us gather the story. We started with ten thousand records and 339 failures and split them without leakage.
 We added three physical features and trained a forest of 400 trees without SMOTE.
 We chose the threshold 0.45 because a missed failure costs more. Then we judged once on the test data.

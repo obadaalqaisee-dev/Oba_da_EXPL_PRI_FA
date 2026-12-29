@@ -19,6 +19,7 @@ def main(seg_file, frames, audio, out):
         wav, rate = sf.read(audio / f"{key(s['say'])}.wav", dtype="float32")
         nxt = segs[i + 1] if i + 1 < len(segs) else None
         gap = 2.5 if nxt is None else CHAPTER_GAP if nxt["chapter"] != s["chapter"] else SLIDE_GAP if nxt["slide"] != s["slide"] else GAP
+        gap += s.get("think", 0)          # silence after an examiner question
         lead = 0.35 if s["step"] == 0 else 0.1
         n = round((lead + len(wav) / rate + gap) * FPS)
         dur = n / FPS

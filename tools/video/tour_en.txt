@@ -58,11 +58,11 @@ Every section ends with check questions. I answer and see the correct choice and
 Flashcards: I read the term, say its definition, then flip the card.
 In "Explain it yourself" I write my explanation, and it checks whether I mentioned the main points. It is a keyword check, not artificial intelligence.
 And this is the most important section before the defence: the examiner's book. On every page the examiner asks a question aloud, in Arabic and English.
-I answer out loud first, then open the facing page, and the model answer appears in both languages.
-I tick the points I mentioned and learn how much of the answer I covered. If the examiner says "explain more", I find the technical explanation and an example from my project.
+Under the question are four options in both languages. I pick a wrong one on purpose: it turns red, and the right one turns green.
+The facing page shows the model answer in Arabic and English, then the technical explanation and an example from the project.
 The table of contents shows the chapters and how much of each I have mastered.
 When you are ready, start a mock defence: ten questions, the hardest last, 90 seconds each, then a full result.
 If you want a quick list for search and review, all the questions are in this section.
 Then the final exam. At the end you learn which sections you need to review.
-My advice: two sections a day with their questions. Then watch the full lecture in the second video.
+My advice: two sections a day with their questions. Watch the first video too; it explains the application itself.
 Then practise the questions out loud. Good luck.
