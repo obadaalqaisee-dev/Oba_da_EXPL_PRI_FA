@@ -1,17 +1,22 @@
 """Write website/data/videos.js and posters from the finished videos: python tools/video/site_index.py"""
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INFO = [
-    ("video_1_website_walkthrough", "شرح النظام التفاعلي لمشروع التنبؤ بأعطال الآلات وتقييم المخاطر",
-     "جولة حية داخل الموقع: ضغط وسحب وتجارب فعلية.", 40),
-    ("video_2_complete_project_explanation", "الفهم الشامل لمشروع Machine Failure Prediction and Risk Assessment System",
-     "محاضرة كاملة من 15 فصلًا، من المشكلة حتى المناقشة.", 4),
+    ("video_1_application", "شرح موقع التنبؤ بأعطال الآلات: كل صفحة وكل عملية",
+     "تطبيق مشروع التخرج نفسه وهو يعمل: الفكرة ببساطة، ثم التبويبات والعمليات والنتائج.", 100),
+    ("video_2_complete_project_explanation", "الفهم الشامل للمشروع: الأدوات، ولماذا، وكيف تجيب في المناقشة",
+     "محاضرة كاملة من 15 فصلًا. في نهاية كل فصل سؤال مناقشة بخيارات ووقت للتفكير.", 4),
+    ("video_3_website_walkthrough", "جولة في منصة التعلّم هذه",
+     "كيف تستخدم المحاكيات وكتاب المناقش والاختبارات.", 40),
 ]
 out = []
 for stem, title, desc, at in INFO:
+    if sys.argv[1:] and stem.split("_")[1] not in sys.argv[1:]:
+        continue
     meta = json.loads((ROOT / f"videos/subtitles/{stem}.json").read_text(encoding="utf-8"))
     poster = f"assets/shots/{stem}.jpg"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", str(at), "-i", ROOT / f"videos/{stem}.mp4",

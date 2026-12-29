@@ -1,4 +1,4 @@
-"""Assemble video 1: python build_tour.py steps.json frames_dir audio_dir out.mp4   (steps.json: [{say, chapter}])."""
+"""Assemble a live-recorded video (1 or 3): python build_tour.py steps.json frames_dir audio_dir out.mp4   (steps.json: [{say, chapter}])."""
 import json
 import subprocess
 import sys
@@ -36,7 +36,7 @@ for start, wav in clips:
 lst, wavf = Path(out).with_suffix(".ffconcat"), Path(out).with_suffix(".wav")
 lst.write_text("\n".join(lines))
 sf.write(wavf, track, rate)
-meta = write_subtitles(out, cues, offset)
+meta = write_subtitles(out, cues, offset, strip="application" in out)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-safe", "0", "-f", "concat", "-i", lst, "-i", wavf, "-i", meta, "-map_metadata", "2", "-map", "0:v", "-map", "1:a",
                 "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "25", "-g", "250", "-af", "loudnorm=I=-17:TP=-1.5", "-ar", "44100",
                 "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", "-t", str(offset), out], check=True)

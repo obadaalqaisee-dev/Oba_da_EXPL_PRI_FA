@@ -11,10 +11,10 @@ def stamp(t, sep=","):
     return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}{sep}{ms % 1000:03d}"
 
 
-def write_subtitles(out, cues, total):
+def write_subtitles(out, cues, total, strip=False):
     """cues: (start, end, text, chapter title). Returns the ffmetadata file with chapters."""
     out = Path(out)
-    cues = [(a, b, re.sub(r"\s+([.،])", r"\1", x), c) for a, b, x, c in cues]
+    cues = [(a, b, re.sub(r"[\u064b-\u0652]", "", re.sub(r"\s+([.،])", r"\1", x)) if strip else re.sub(r"\s+([.،])", r"\1", x), c) for a, b, x, c in cues]
     base = out.parent / "subtitles" / out.stem
     base.parent.mkdir(exist_ok=True)
     Path(f"{base}.ar.srt").write_text("\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{x}\n" for i, (a, b, x, _) in enumerate(cues, 1)), encoding="utf-8")

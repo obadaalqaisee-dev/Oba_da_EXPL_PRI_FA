@@ -7,11 +7,13 @@ in ~/.cache/supertonic3 (license: OpenRAIL-M; the audio is machine-generated and
 """
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 # Oblique case (خمسين، مئتين): correct after prepositions, and the usual spoken form elsewhere.
+VOICE, STEPS, SPEED = "M3", int(os.getenv("NARRATE_STEPS", "24")), 0.98
 ONES = "صفر واحد اثنين ثلاثة أربعة خمسة ستة سبعة ثمانية تسعة عشرة أحد_عشر اثني_عشر ثلاثة_عشر أربعة_عشر خمسة_عشر ستة_عشر سبعة_عشر ثمانية_عشر تسعة_عشر".split()
 ONES = [w.replace("_", " ") for w in ONES]
 TENS = " عشرة عشرين ثلاثين أربعين خمسين ستين سبعين ثمانين تسعين".split(" ")
@@ -48,10 +50,10 @@ SAY = [
     (r"SHA-256", "إس إتش إيه مئتين وستة وخمسين"), (r"AI4I 2020", "إيه آي فور آي ألفين وعشرين"),
     (r"AI4I", "إيه آي فور آي"), (r"ROC-AUC", "روك إيه يو سي"), (r"\bF2-score\b|\bF2\b", "إف تو"), (r"\bF1-score\b|\bF1\b", "إف وان"),
     (r"\bLOF\b", "إل أو إف"), (r"\bTWF\b", "تي دبليو إف"), (r"\bHDF\b", "إتش دي إف"), (r"\bPWF\b", "بي دبليو إف"),
-    (r"\bOSF\b", "أو إس إف"), (r"\bRNF\b", "آر إن إف"), (r"\bSMOTE\b", "سموت"), (r"\bSHAP\b", "شاب"),
+    (r"\bOSF\b", "أو إس إف"), (r"\bRNF\b", "آر إن إف"), (r"\bSMOTE\b", "Smote"), (r"\bSHAP\b", "Shap"),
     (r"\bDFD\b", "دي إف دي"), (r"\bERD\b", "إي آر دي"), (r"\bCI\b", "سي آي"), (r"\bCSV\b", "سي إس في"), (r"\bPDF\b", "بي دي إف"),
-    (r"\bLLM\b", "إل إل إم"), (r"\bSQL\b", "إس كيو إل"), (r"\bHTTP\b", "إتش تي تي بي"), (r"\bSWOT\b", "سوات"), (r"\bMLP\b", "إم إل بي"),
-    (r"scikit-learn", "Scikit Learn"), (r"Local Outlier Factor", "Local Outlier Factor"),
+    (r"\bLLM\b", "إل إل إم"), (r"\bSQLite\b", "S Q Lite"), (r"\bSQL\b", "إس كيو إل"), (r"\bHTTP\b", "إتش تي تي بي"), (r"\bSWOT\b", "سوات"), (r"\bMLP\b", "إم إل بي"),
+    (r"scikit-learn", "Sykit Learn"), (r"FastAPI", "Fast A P I"), (r"Local Outlier Factor", "Local Outlier Factor"),
     (r"PostgreSQL", "Postgres"), (r"\bL\b", "إل"), (r"\bM\b", "إم"), (r"\bH\b", "إتش"), (r"\bk\b", "كيه"),
 ]
 
@@ -79,12 +81,12 @@ if __name__ == "__main__":
     part, parts = (int(sys.argv[3]), int(sys.argv[4])) if len(sys.argv) > 4 else (0, 1)
     out.mkdir(parents=True, exist_ok=True)
     tts = TTS(model="supertonic-3", auto_download=False, intra_op_num_threads=2)
-    voice = tts.get_voice_style("M1")
+    voice = tts.get_voice_style(VOICE)
     for i, s in enumerate(todo):
         f = out / f"{key(s)}.wav"
         if i % parts != part or f.exists():
             continue
-        w, _ = tts.synthesize(spoken(s), voice_style=voice, lang="ar", total_steps=10, speed=1.08, silence_duration=0.25)
+        w, _ = tts.synthesize(spoken(s), voice_style=voice, lang="ar", total_steps=STEPS, speed=SPEED, silence_duration=0.32)
         w = np.asarray(w).squeeze()
         loud = np.flatnonzero(np.abs(w) > 0.008)
         w = w[max(0, loud[0] - 1500):loud[-1] + 4000]
